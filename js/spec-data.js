@@ -13,8 +13,8 @@
     meta: {
       brand: 'SpecLab',
       tagline: 'Interactive 3D Industry Specification Explorer — NVMe Base Rev. 2.4, OCP HBF v0.7.0 & OCP Datacenter NVMe SSD v2.7',
-      edition: '2026 Specification Reference · 24 3D Plates',
-      totalPlates: 24
+      edition: '2026 Specification Reference · 25 3D Plates',
+      totalPlates: 25
     },
 
     specs: [
@@ -990,12 +990,68 @@
       },
 
       /* ===============================================================
-         TRACK 3: OCP DATACENTER NVMe® SSD SPECIFICATION v2.7 (8 PLATES)
+         TRACK 3: OCP DATACENTER NVMe® SSD SPECIFICATION v2.7 (9 PLATES)
          =============================================================== */
+      {
+        id: 'ocp-00',
+        spec: 'ocp',
+        number: 'O01',
+        category: 'principles',
+        acronym: 'BIG PICTURE',
+        title: 'OCP Datacenter NVMe SSD (DSSD) Architecture: End-to-End Hyperscale Fleet Contract',
+        subtitle: 'How OCP DSSD v2.7 layers five unified operational planes atop Base NVMe 2.2+ so hyperscalers deploy multi-vendor drives at fleet scale with one software, telemetry, OOB, and security stack.',
+        specSection: 'OCP DSSD Spec v2.7 · §1–§18 (Master Architecture)',
+        imagePath: 'assets/images/ocp-00-architecture-overview.png',
+        accentColor: '#059669',
+        aliases: [
+          'OCP DSSD', 'Big Picture', 'Overview', 'Fleet Architecture', 'Hyperscale Contract',
+          'Meta', 'Microsoft', 'HPE', 'Dell', 'Google', 'NVMe 2.2', 'nvme-cli',
+          'Observability', 'OOB', 'Zero-Trust', 'PLP', 'FDP', 'Telemetry', 'SPDM'
+        ],
+        specs: [
+          { label: 'Core Mission', value: '1 Unified Multi-Vendor Fleet Spec' },
+          { label: 'Spec Architecture', value: '5 Planes · §4–§18 (253 Pages)' },
+          { label: 'Co-Authors', value: 'Meta · MS · HPE · Dell · Google' },
+          { label: 'Control Planes', value: 'In-Band PCIe + OOB NVMe-MI' }
+        ],
+        principle: 'Base `NVM Express` intentionally leaves dozens of critical datacenter behaviors optional or vendor-unique — debug log schemas, latency histograms, fault injection, out-of-band telemetry, thermal ceilings, and cryptographic attestation. At hyperscale (millions of drives across 4–6 SSD vendors), vendor-unique tooling breaks fleet automation. The `OCP Datacenter NVMe SSD (DSSD) Specification v2.7` solves this by defining a single end-to-end hyperscale fleet contract layered atop `NVMe Base 2.2+`. Every OCP-compliant drive presents five harmonized architectural planes: (1) an In-Band Host & Profile Plane (`§4`, `§13`, `§18`) enforcing `≥ 1,023` queue pairs, `QD ≥ 1,024`, unambiguous `DSSD UUID` arbitration (`CNS 17h`), and `Setting A/B` factory profiles operated via upstream Linux `nvme-cli`; (2) a Unified Observability & Fault-Recovery Plane (`§4.8–§4.9`, `§4.15`) replacing proprietary vendor diagnostics with standardized `LID C0h–CAh` logs, `Latency Monitor (C3h/C5h)`, `Telemetry DA1/DA2` with `16 Event FIFOs`, and deterministic `Event Injection (C0h)` + `Panic Recovery (C1h)`; (3) a Physical Reliability, Power & Media Plane (`§6–§10`) governing EDSFF/E2/U.2 form factors, `≤ 5 W` idle power, capacitor `PLP (C2h/C6h)`, `77 °C/85 °C` thermal guards, `UBER < 10^-18`, and `OCP FDP / DIF / DIX`; (4) a host-independent Out-of-Band Management Plane (`§11`, `§4.4.4`) linking the `OCP DC-SCM BMC` to the SSD via `NVMe-MI 2.0+` over `SMBus/I2C/I3C + MCTP`, `Appendix A` Basic Mgmt, and `IPMI FRU VPD`; and (5) a Zero-Trust Security Foundation (`§12`) uniting `DICE Hardware RoT`, dual classical+PQC (`ML-DSA-87`) `Secure Boot`, `DMTF SPDM 1.4+` attestation, `AES-256-XTS`, `TCG Opal 2.02 (C7h)`, and verified `Sanitize` purge.',
+        example: 'When a hyperscale datacenter deploys 100,000 mixed-vendor PCIe Gen5 `E1.S` and `E3.S` drives from four different NAND manufacturers, the same fleet automation stack provisions every drive identically: during rack bring-up, the `OCP DC-SCM BMC` attests firmware over out-of-band `I3C/SMBus + SPDM 1.4+` (`O08–O09`) and inventories `IPMI FRU VPD` even before host power-on; at OS boot, Linux `nvme-cli ocp` validates `CNS 17h` UUID `C194D55B…BE6F` and enables `Latency Monitor (FID C5h)` (`O04`); in production, fleet collectors ingest vendor-neutral `LID C0h` SMART Extended (`O03`) and `DA1/DA2` Telemetry (`O05`) across all four vendors with one parser, while qualification labs validate panic-recovery workflows deterministically using `Event Injection (FID C0h)` (`O06`).',
+        fields: [
+          'Hyperscale Storage Architecture',
+          'Enterprise NVMe Systems',
+          'Fleet Observability & OOB',
+          'Zero-Trust Hardware Security'
+        ],
+        layoutTable: {
+          title: 'OCP Datacenter NVMe SSD v2.7 — Complete 5-Plane Specification Map (§4–§18)',
+          columns: ['Architectural Plane', 'Spec Sections & Plates', 'Key Mechanisms & Standards', 'Hyperscale Problem Solved'],
+          rows: [
+            ['`Plane 1` · Host & Profiles', '`§4.1–4.7, §10, §13, §18` (`O02`)', '`NVMe 2.2+`, `UUID 17h`, `EDSFF/E2`, `DP-CFG A/B`, `nvme-cli`', 'Eliminates custom firmware SKUs & vendor-specific OS drivers'],
+            ['`Plane 2` · Vendor-Neutral Logs', '`§4.8.4–4.8.15` (`O03`)', '`LID C0h` SMART Ext (512B), `C1h`, `C4h–C7h`, `C9h`, `CAh`', 'Uniform health, wear, bad-block & PCIe error schema across vendors'],
+            ['`Plane 3` · QoS & Diagnostics', '`§4.8.8–4.9, §4.15, §22` (`O04–O06`)', '`Latency Mon (C3h/C5h)`, `Telemetry DA1/DA2` (16 FIFOs), `FID C0h–CBh`', 'Pinpoints tail-latency outliers & automates root-cause capture'],
+            ['`Plane 4` · Reliability & Media', '`§6–§9` (`O07`)', 'Cap `PLP (C2h/C6h)`, `77/85 °C` Thermal, `UBER <10^-18`, `FDP/DIF/DIX`', 'Prevents silent corruption, power-fail loss & multi-tenant WAF'],
+            ['`Plane 5` · OOB Management', '`§11, §4.4.4` (`O08`)', '`NVMe-MI 2.0+` (`MCTP/SMBus/I3C/VDM`), App A Basic Mgmt, `VPD`', 'Monitors & heals drives via BMC even when host OS or PCIe hangs'],
+            ['`Foundation` · Zero-Trust Sec', '`§12, §4.8.2, §4.8.14` (`O09`)', '`DICE RoT`, Dual PQC `Secure Boot`, `SPDM 1.4+`, `AES-256`, `Opal 2.02`', 'Proves hardware identity & firmware integrity before trusting data']
+          ]
+        },
+        submodules: [
+          { name: 'In-Band Compliance & Profile Contract (§4, §10, §13)', role: 'Unifies NVMe 2.2+ queue minimums, EDSFF/E2 form factors, and A/B factory profiles across vendors', color: '#2563EB' },
+          { name: 'Unified Observability & Telemetry Engine (§4.8–§4.9)', role: 'Standardizes C0h–CAh log pages, Latency Monitor buckets, DA1/DA2 stats, and 16 Event FIFOs', color: '#0D9488' },
+          { name: 'Validation Injection & Recovery Plane (§4.8.7, §4.15)', role: 'Provides deterministic FID C0h fault injection, C1h panic reset escalation, and v2.7 CAh/CBh controls', color: '#DC2626' },
+          { name: 'Physical Reliability, PLP & FDP Media (§6–§9)', role: 'Enforces hold-up capacitor PLP, 77/85°C thermal protection, UBER <10^-18, and FDP/DIF/DIX isolation', color: '#D97706' },
+          { name: 'OOB NVMe-MI & Zero-Trust Security Core (§11–§12)', role: 'Pairs host-isolated BMC SMBus/I3C management with DICE RoT, PQC Secure Boot, SPDM 1.4+ & TCG Opal', color: '#059669' }
+        ],
+        connections: [
+          { targetId: 'ocp-01', relation: 'Dive into Plane 1: EDSFF/E2 Form Factors & Profiles (O02)' },
+          { targetId: 'ocp-02', relation: 'Dive into Plane 2: Log Page Map C0h–CAh & SMART Ext (O03)' },
+          { targetId: 'ocp-07', relation: 'Dive into Plane 5: Out-of-Band NVMe-MI, BMC & VPD (O08)' }
+        ]
+      },
+
       {
         id: 'ocp-01',
         spec: 'ocp',
-        number: 'O01',
+        number: 'O02',
         category: 'principles',
         acronym: 'FORM FACTORS',
         title: 'OCP DSSD Compliance Stack, EDSFF Form Factors (E1.S / E1.L / E3 / E2 / U.2 / M.2) & Device Profiles',
@@ -1052,7 +1108,7 @@
       {
         id: 'ocp-02',
         spec: 'ocp',
-        number: 'O02',
+        number: 'O03',
         category: 'layouts',
         acronym: 'LOG PAGES C0–C9',
         title: 'OCP DSSD Log Page Map (C0h–C9h) & SMART / Health Extended Log (LID C0h) Layout',
@@ -1109,7 +1165,7 @@
       {
         id: 'ocp-03',
         spec: 'ocp',
-        number: 'O03',
+        number: 'O04',
         category: 'commands',
         acronym: 'LATENCY C3h/C5h',
         title: 'Latency Monitor (FID C5h / LID C3h): Active vs. Static Buckets, Thresholds & Debug Triggers',
@@ -1167,7 +1223,7 @@
       {
         id: 'ocp-04',
         spec: 'ocp',
-        number: 'O04',
+        number: 'O05',
         category: 'layouts',
         acronym: 'TELEMETRY DA1/2',
         title: 'Host & Controller Telemetry: Data Areas 1–2, Statistic Descriptors & 16 Event FIFOs',
@@ -1225,7 +1281,7 @@
       {
         id: 'ocp-05',
         spec: 'ocp',
-        number: 'O05',
+        number: 'O06',
         category: 'commands',
         acronym: 'FEATURES C0–CB',
         title: 'OCP DSSD Features (C0h–CBh): Event Injection (C0h), Error Recovery (C1h) & v2.7 PCIe/Idle Controls',
@@ -1283,7 +1339,7 @@
       {
         id: 'ocp-06',
         spec: 'ocp',
-        number: 'O06',
+        number: 'O07',
         category: 'topologies',
         acronym: 'PLP / THERM / FDP',
         title: 'Power Loss Protection (C2h/C6h), Thermal Throttling, Reliability & OCP FDP / DIF / DIX',
@@ -1341,7 +1397,7 @@
       {
         id: 'ocp-07',
         spec: 'ocp',
-        number: 'O07',
+        number: 'O08',
         category: 'topologies',
         acronym: 'OOB NVMe-MI / VPD',
         title: 'Out-of-Band Management: NVMe-MI (SMBus / I2C / I3C + MCTP), Basic Mgmt (App A) & VPD',
@@ -1398,7 +1454,7 @@
       {
         id: 'ocp-08',
         spec: 'ocp',
-        number: 'O08',
+        number: 'O09',
         category: 'topologies',
         acronym: 'SPDM / BOOT / TCG',
         title: 'Zero-Trust Security: Hardware RoT, Secure Boot, DMTF SPDM Attestation & TCG Opal 2.02 (C7h)',

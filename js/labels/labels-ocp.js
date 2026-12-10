@@ -1,6 +1,6 @@
 /* =====================================================================
    SpecLab — OCP Datacenter NVMe SSD Spec v2.7 3D Cutaway Callouts
-   8 3D cutaway plates (ocp-01 .. ocp-08), 1344x756 (16:9).
+   9 3D cutaway plates (ocp-00 .. ocp-08), 1344x756 (16:9).
    Classic script (no ES modules), works on file:// and HTTPS.
    Loaded before js/annotations.js; mounts onto window.ATLAS_LABELS.
    ===================================================================== */
@@ -8,6 +8,61 @@
   'use strict';
 
   window.ATLAS_LABELS = window.ATLAS_LABELS || {};
+
+  /* -------------------------------------------------------------------
+     ocp-00: OCP Datacenter NVMe SSD (DSSD) Big-Picture Fleet Concept
+     ------------------------------------------------------------------- */
+  window.ATLAS_LABELS['ocp-00'] = {
+    imageW: 1344,
+    imageH: 756,
+    items: [
+      {
+        n: 1, x: 40.2, y: 22.8, lx: 28.5, ly: 11.5, align: 'left',
+        label: 'Hyperscale Host & nvme-cli',
+        sub: 'Linux host, PCIe Gen5/6 & plug-in (§18)'
+      },
+      {
+        n: 2, x: 48.2, y: 37.3, lx: 24.5, ly: 25.5, align: 'left',
+        label: 'In-Band PCIe & NVMe 2.2+ Core',
+        sub: '≥1,023 queues, UUID 17h & Inj (§4)'
+      },
+      {
+        n: 3, x: 24.8, y: 39.2, lx: 15.5, ly: 52.0, align: 'left',
+        label: 'OCP DC-SCM BMC & Redfish',
+        sub: 'Host-isolated fleet OOB ctrl (§11)'
+      },
+      {
+        n: 4, x: 34.1, y: 48.7, lx: 22.0, ly: 70.5, align: 'left',
+        label: 'OOB NVMe-MI Bus & VPD',
+        sub: 'MCTP over SMBus/I2C/I3C & FRU (§11)'
+      },
+      {
+        n: 5, x: 42.3, y: 48.5, lx: 35.5, ly: 87.5, align: 'left',
+        label: 'Zero-Trust Security Core',
+        sub: 'DICE RoT, PQC Boot, SPDM & TCG (§12)'
+      },
+      {
+        n: 6, x: 58.1, y: 33.6, lx: 69.0, ly: 12.5, align: 'right',
+        label: 'Standardized EDSFF & Profiles',
+        sub: 'M.2/E1/E3/E2/U.2 & A/B profiles (§10,13)'
+      },
+      {
+        n: 7, x: 60.0, y: 47.1, lx: 78.5, ly: 27.5, align: 'right',
+        label: 'PLP, FDP NAND & Thermal',
+        sub: 'Hold-up caps, DIF/DIX & 77°C/85°C (§6–9)'
+      },
+      {
+        n: 8, x: 72.0, y: 48.4, lx: 79.5, ly: 51.0, align: 'right',
+        label: 'Hyperscale Fleet Collector',
+        sub: 'Vendor-agnostic fleet automation'
+      },
+      {
+        n: 9, x: 50.9, y: 55.2, lx: 71.5, ly: 83.5, align: 'right',
+        label: 'Unified Observability Bay',
+        sub: 'Logs C0h–CAh, Latency C3h & 16 FIFOs'
+      }
+    ]
+  };
 
   /* -------------------------------------------------------------------
      ocp-01: OCP DSSD Compliance Stack & EDSFF / U.2 / M.2 Form Factors

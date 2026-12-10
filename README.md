@@ -1,6 +1,6 @@
 # SpecLab — Industry Hardware Specifications in 3D Cutaways
 
-Interactive, zero-build engineering reference visualizing modern storage and memory industry specifications through **24 labeled 3D cutaway models**, interactive component callouts, and spec-exact binary/MMIO/log-page layout tables.
+Interactive, zero-build engineering reference visualizing modern storage and memory industry specifications through **25 labeled 3D cutaway models**, interactive component callouts, and spec-exact binary/MMIO/log-page layout tables.
 
 **Live Explorer:** https://guymdls.github.io/speclab/  
 **Companion Suite:** [Guy Medalsi](https://guymdls.github.io/) · [ArchStack](https://guymdls.github.io/archstack/) · [AIStack](https://guymdls.github.io/aistack/) · [3D NVMe Lab](https://guymdls.github.io/ssd-3d/) · [3D Host ↔ eSSD & NVMe-MI Lab](https://guymdls.github.io/ssd-3d/system.html)
@@ -21,7 +21,7 @@ Interactive, zero-build engineering reference visualizing modern storage and mem
 - **Principles:** AI Memory Tier Positioning (HBM + HBF + Enterprise NVMe SSD); Internal Flash Geometry (`Die → Plane → Block → 4 KiB Page → Sense Buffers`)
 - **Topologies:** 16-Hi 3D NAND CBA Stack with Copper TSVs & Logic Base Die; UCIe Chiplet SiP Interconnect (PHY / D2D Adapter / AXI Streaming)
 - **Commands & Data Paths:** Asymmetric AXI-over-UCIe Read Fast Path vs. SRAM Write Assembly Buffers (WAB)
-- **Layouts, Reliability & Thermals:** 16 Independent Channels & Interleaving Math (`c = ⌊x / I⌋ mod C`); Base Die ECC (`0x4` UECC / `0x5` CECC), Patrol Refresh, Zone Remap (`0x08`), `MAXPEC`/`AVGPEC` & 1024-bit `REDCAP` MMIO `0x14C` (`0x0A`); Vertical Thermal Ladder (`RTT` / `LTT` / `STT` / `CATTRIP`, `Status 0x9`) & AI Workload Placement
+- **Layouts, Reliability & Thermals:** 16 Independent Channels & Interleaving Math (`c = ⌊x / I⌋ mod C`); Base Die ECC (`0x4` UECC / `0x5` CECC), Patrol Refresh, Zone Remap (`0x08`), `MAXPEC`/`AVGPEC` & 1025-bit `REDCAP` MMIO `0x14C` (`0x0A`); Vertical Thermal Ladder (`RTT` / `LTT` / `STT` / `CATTRIP`, `Status 0x9`) & AI Workload Placement
 
 ### 3. OCP Datacenter NVMe® SSD Specification Version 2.7 (Published Jan 2026 · 253 pp)
 8 interactive 3D cutaway models (Emerald `#059669`) spanning:
