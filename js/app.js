@@ -6,11 +6,74 @@
 (function () {
   'use strict';
 
+  var SPEC_THEME_DEFAULTS = {
+    nvme: {
+      color: '#DC2626',
+      dark: '#B91C1C',
+      softBg: '#FEF2F2',
+      softBorder: '#FECACA',
+      ring: 'rgba(220, 38, 38, 0.22)',
+      shortBadge: 'NVMe 2.4',
+      tabLabel: 'NVMe Base \u00B7 Rev 2.4'
+    },
+    hbf: {
+      color: '#D97706',
+      dark: '#B45309',
+      softBg: '#FFFBEB',
+      softBorder: '#FDE68A',
+      ring: 'rgba(217, 119, 6, 0.24)',
+      shortBadge: 'OCP HBF',
+      tabLabel: 'OCP HBF \u00B7 v0.7.0'
+    },
+    ocp: {
+      color: '#059669',
+      dark: '#047857',
+      softBg: '#ECFDF5',
+      softBorder: '#A7F3D0',
+      ring: 'rgba(5, 150, 105, 0.22)',
+      shortBadge: 'OCP DSSD v2.7',
+      tabLabel: 'OCP DSSD \u00B7 v2.7'
+    }
+  };
+
+  var COMPARE_MATRIX = [
+    {
+      dimension: 'Scope',
+      nvme: 'Core host-to-controller storage protocol covering queue pairs, `Admin`/`Fabrics`/`I/O` command sets, namespaces, `FDP`, `ANA`, and Rev. 2.4 cloud virtualization.',
+      hbf: 'Near-compute 3D-stacked NAND flash memory tier (`8-Hi`/`16-Hi` CBA dies + logic base die) co-packaged with AI accelerators between `HBM` and `eSSD`.',
+      ocp: 'Hyperscale datacenter NVMe SSD platform requirements (`253 pp`) layering fleet telemetry, power/thermal envelopes, `E1.S`/`E3.S` compliance, security, and `BMC` management atop NVMe.'
+    },
+    {
+      dimension: 'Primary Transport / Interface',
+      nvme: 'Memory-based `PCIe` (`BAR0` MMIO doorbells + host DRAM rings) and message-based `NVMe-oF` (`RDMA`, `NVMe/TCP`, `FC-NVMe` capsules).',
+      hbf: 'Die-to-die `UCIe` chiplet interconnect over silicon/organic interposer with `16` independent `AXI` streaming channels (read fast path + `SRAM WAB`).',
+      ocp: '`PCIe Gen5`/`Gen6` (`x4`/`x8`) in-band host link + `SMBus`/`I2C`/`I3C` & `MCTP` over `PCIe VDM` out-of-band `NVMe-MI` management bus (`E1.S`/`E1.L`/`E3.S`/`E3.L`).'
+    },
+    {
+      dimension: 'Key Data Structures / Log Pages',
+      nvme: '`64B SQE` (`16 Dwords`), `16B CQE` (`4 Dwords`), `PRP` page lists & chained `SGL` descriptors, `BAR0` `CAP`/`CC`/`CSTS`, `CDQ`, and `FDP` `RUH` descriptors.',
+      hbf: 'Interleaving map (`c = \u230Ax / I\u230B mod C`), `4 KiB` page / `Die \u2192 Plane \u2192 Block` geometry, `SRAM WAB`, Zone Remap (`0x08`), and `1024-bit REDCAP` `MMIO 0x14C` (`0x0A`).',
+      ocp: 'OCP `SMART / Cloud Health (0xC0)`, `Error Recovery (0xC1)`, `Error Injection (0xC2)`, `Latency Monitor (0xC3)`, `Device Capabilities (0xC4)`–`0xC7`, and `Telemetry String Log (0xC9)`.'
+    },
+    {
+      dimension: 'Reliability, Thermal & Security',
+      nvme: 'Dual-port HA & `ANA` failover, `Endurance Groups`, `3-level` controller reset state machine, `Key Per I/O`, and `DH-HMAC-CHAP` in-band authentication.',
+      hbf: 'Base-die `ECC` (`0x4` UECC / `0x5` CECC), patrol refresh, `MAXPEC`/`AVGPEC` wear tracking, and vertical thermal ladder (`RTT`/`LTT`/`STT`/`CATTRIP`, `Status 0x9`).',
+      ocp: 'Deterministic `PLP` holdup & capacitor health, panic/assert dump & `0xC2` fault injection, `TMT1`/`TMT2` thermal throttling, `TCG Opal`/`Ruby`, `Secure Boot`, `SPDM` attestation & `Sanitize`.'
+    },
+    {
+      dimension: 'Primary Use Case',
+      nvme: 'General-purpose server, enterprise SAN, and cloud disaggregated block, key-value, and zoned storage across PCIe and network fabrics.',
+      hbf: 'High-capacity, high-bandwidth (`0.4\u20133.0 TB/s`, up to `550 GB/stack`) read-heavy AI inference model weights, `KV-cache` offload, and `RAG` embeddings beside GPUs/XPUs.',
+      ocp: 'Standardized fleet-wide hyperscale datacenter `eSSD` qualification, observability, and out-of-band `BMC` lifecycle management (Meta, Microsoft, HPE, Dell, Google).'
+    }
+  ];
+
   var DEFAULT_SPECS = [
     {
       id: 'nvme',
-      shortName: 'NVMe Base Spec · Rev 2.4',
-      name: 'NVM Express Base Specification',
+      shortName: 'NVMe Base \u00B7 Rev 2.4',
+      name: 'NVM Express\u00AE Base Specification',
       version: 'Revision 2.4',
       ratified: 'Ratified July 31, 2026',
       organization: 'NVM Express, Inc.',
@@ -27,11 +90,11 @@
     },
     {
       id: 'hbf',
-      shortName: 'OCP HBF · v0.7.0',
-      name: 'OCP High Bandwidth Flash (HBF) Specification',
-      version: 'Version 0.7.0',
+      shortName: 'OCP HBF \u00B7 v0.7.0',
+      name: 'OCP High Bandwidth Flash (HBF\u2122) Architecture Specification',
+      version: 'v0.7.0 Final',
       ratified: 'Released August 2026',
-      organization: 'Open Compute Project',
+      organization: 'OCP Base Die Spec (SanDisk & SK hynix)',
       color: '#D97706',
       softBg: '#FFFBEB',
       summary: 'High-bandwidth 3D stacked NAND flash tier co-packaged with AI accelerators over UCIe/interposer fabrics, covering multi-channel protocols, buffers, TSV stacks, and MMIO.',
@@ -39,8 +102,26 @@
       categories: [
         { id: 'principles', label: 'Principles' },
         { id: 'topologies', label: 'Topologies' },
-        { id: 'protocols', label: 'Protocols & Buffers' },
-        { id: 'hardware', label: 'Stack, Geometry & MMIO' }
+        { id: 'commands', label: 'Protocols & Buffers' },
+        { id: 'layouts', label: 'Stack, Geometry & MMIO' }
+      ]
+    },
+    {
+      id: 'ocp',
+      shortName: 'OCP DSSD \u00B7 v2.7',
+      name: 'OCP Datacenter NVMe\u00AE SSD Specification',
+      version: 'Version 2.7',
+      ratified: 'Published Jan 2026 \u00B7 253 pp',
+      organization: 'OCP Storage \u00B7 Meta, Microsoft, HPE, Dell, Google',
+      color: '#059669',
+      softBg: '#ECFDF5',
+      summary: 'Hyperscale datacenter NVMe SSD specification defining E1.S/E3.S form factors, PCIe Gen5/Gen6 power and thermal budgets, SMART/Cloud Health (0xC0) and Telemetry log pages, Error Injection (0xC2), TCG/SPDM security, and NVMe-MI BMC management.',
+      sourceRef: 'OCP Datacenter NVMe SSD Specification v2.7 (253 pp \u00B7 Published Jan 2026)',
+      categories: [
+        { id: 'principles', label: 'Principles & Compliance' },
+        { id: 'platform', label: 'Platform & Power' },
+        { id: 'telemetry', label: 'Log Pages & Telemetry' },
+        { id: 'security', label: 'Security & NVMe-MI' }
       ]
     }
   ];
@@ -123,6 +204,21 @@
     return getSpecData().plates;
   }
 
+  function getSpecTheme(specOrId) {
+    var id = typeof specOrId === 'string' ? specOrId : (specOrId && specOrId.id) || 'nvme';
+    var base = SPEC_THEME_DEFAULTS[id] || SPEC_THEME_DEFAULTS.nvme;
+    var spObj = typeof specOrId === 'object' && specOrId ? specOrId : null;
+    return {
+      color: (spObj && spObj.color) || base.color,
+      dark: base.dark,
+      softBg: (spObj && spObj.softBg) || base.softBg,
+      softBorder: base.softBorder,
+      ring: base.ring,
+      shortBadge: base.shortBadge || (spObj && spObj.shortName) || id.toUpperCase(),
+      tabLabel: base.tabLabel || (spObj && (spObj.shortName || spObj.name)) || id
+    };
+  }
+
   function getSpecById(specId) {
     var specs = getSpecs();
     for (var i = 0; i < specs.length; i++) {
@@ -131,12 +227,13 @@
     return specs[0] || DEFAULT_SPECS[0];
   }
 
-  function getOtherSpec(specId) {
+  function getOtherSpecs(specId) {
     var specs = getSpecs();
+    var others = [];
     for (var i = 0; i < specs.length; i++) {
-      if (specs[i].id !== specId) return specs[i];
+      if (specs[i].id !== specId) others.push(specs[i]);
     }
-    return null;
+    return others;
   }
 
   function getPlateById(plateId) {
@@ -292,7 +389,11 @@
       if (found) {
         state.specId = found.spec;
         state.activePlateId = found.id;
+      } else {
+        state.activePlateId = null;
       }
+    } else {
+      state.activePlateId = null;
     }
 
     if (VALID_MODES[qMode]) {
@@ -341,8 +442,9 @@
 
   function getSpecTabLabel(sp) {
     if (!sp) return '';
-    if (sp.id === 'nvme') return 'NVMe Base Spec \u00B7 Rev 2.4';
+    if (sp.id === 'nvme') return 'NVMe Base \u00B7 Rev 2.4';
     if (sp.id === 'hbf') return 'OCP HBF \u00B7 v0.7.0';
+    if (sp.id === 'ocp') return 'OCP DSSD \u00B7 v2.7';
     return sp.shortName || sp.name || sp.id;
   }
 
@@ -364,13 +466,12 @@
       var sp = specs[i];
       var count = getPlatesForSpec(sp.id).length;
       var active = sp.id === state.specId;
-      var accent = sp.color || (sp.id === 'hbf' ? '#D97706' : '#DC2626');
-      var soft = sp.softBg || (sp.id === 'hbf' ? '#FFFBEB' : '#FEF2F2');
+      var theme = getSpecTheme(sp);
       html +=
         '<button type="button" class="spec-tab' + (active ? ' is-active' : '') + '"' +
         ' role="tab" aria-selected="' + (active ? 'true' : 'false') + '"' +
         ' data-spec-id="' + esc(sp.id) + '"' +
-        ' style="--tab-accent:' + esc(accent) + ';--tab-soft:' + esc(soft) + ';">' +
+        ' style="--tab-accent:' + esc(theme.color) + ';--tab-soft:' + esc(theme.softBg) + ';--tab-ring:' + esc(theme.ring) + ';">' +
         '<span class="spec-tab-dot" aria-hidden="true"></span>' +
         '<span class="spec-tab-label">' + esc(getSpecTabLabel(sp)) + '</span>' +
         '<span class="spec-tab-count">' + esc(count) + ' ' + (count === 1 ? 'plate' : 'plates') + '</span>' +
@@ -388,24 +489,43 @@
   }
 
   function renderIdentityStrip(specObj, filteredCount, totalSpecCount) {
-    dom.specOfficialName.textContent = specObj.name || specObj.shortName || '';
-    dom.specVersionBadge.textContent = specObj.version || '';
-    dom.specVersionBadge.hidden = !specObj.version;
-
-    dom.specRatifiedBadge.textContent = specObj.ratified || '';
-    dom.specRatifiedBadge.hidden = !specObj.ratified;
-
-    dom.specOrgBadge.textContent = specObj.organization || '';
-    dom.specOrgBadge.hidden = !specObj.organization;
-
     var isNvme = specObj.id === 'nvme';
+    var isHbf = specObj.id === 'hbf';
+    var isOcp = specObj.id === 'ocp';
+
+    var officialName = isOcp
+      ? 'OCP Datacenter NVMe\u00AE SSD Specification'
+      : (specObj.name || specObj.shortName || '');
+    var versionText = isOcp
+      ? 'Version 2.7'
+      : (specObj.version || '');
+    var ratifiedText = isOcp
+      ? 'Published Jan 2026 \u00B7 253 pp'
+      : (specObj.ratified || '');
+    var orgText = isOcp
+      ? 'OCP Storage \u00B7 Meta, Microsoft, HPE, Dell, Google'
+      : (specObj.organization || '');
+
+    dom.specOfficialName.textContent = officialName;
+    dom.specVersionBadge.textContent = versionText;
+    dom.specVersionBadge.hidden = !versionText;
+
+    dom.specRatifiedBadge.textContent = ratifiedText;
+    dom.specRatifiedBadge.hidden = !ratifiedText;
+
+    dom.specOrgBadge.textContent = orgText;
+    dom.specOrgBadge.hidden = !orgText;
+
     dom.nvmeEssdCta.hidden = !isNvme;
 
-    if (!isNvme && specObj.sourceRef) {
+    dom.specSourceRef.hidden = !isHbf;
+    if (isHbf && specObj.sourceRef) {
       dom.specSourceRef.title = specObj.sourceRef;
-      dom.specSourceRef.hidden = false;
-    } else {
-      dom.specSourceRef.hidden = true;
+    }
+
+    dom.ocpSystemCta.hidden = !isOcp;
+    if (isOcp) {
+      dom.ocpSystemCta.title = specObj.sourceRef || 'Open 3D Host \u2194 eSSD & NVMe-MI Lab';
     }
 
     /* Category Filter Pills (dynamically counted against current search query!) */
@@ -457,22 +577,38 @@
 
   function renderFooter(specObj) {
     var data = getSpecData();
-    var editionParts = [];
-    if (data.meta && data.meta.edition) editionParts.push(data.meta.edition);
-    if (specObj && specObj.sourceRef) editionParts.push(specObj.sourceRef);
-    dom.footerEdition.textContent = editionParts.length
-      ? editionParts.join(' \u00B7 ')
-      : 'Industry Specification 3D Explorer';
+    var editionText = (data.meta && data.meta.edition)
+      ? data.meta.edition
+      : ((specObj && specObj.sourceRef) || 'Industry Specification 3D Explorer');
+    dom.footerEdition.textContent = editionText;
+    dom.footerEdition.title = (specObj && specObj.sourceRef) ? specObj.sourceRef : editionText;
 
-    var other = getOtherSpec(specObj.id);
-    if (other) {
-      dom.footerSwitchBtn.hidden = false;
-      dom.footerSwitchBtn.setAttribute('data-target-spec', other.id);
-      dom.footerSwitchDot.style.background = other.color || '#D97706';
-      dom.footerSwitchLabel.textContent = 'Switch to ' + getSpecTabLabel(other);
+    var others = getOtherSpecs(specObj.id);
+    if (others.length) {
+      var html = '';
+      for (var i = 0; i < others.length; i++) {
+        var other = others[i];
+        var theme = getSpecTheme(other);
+        var label = getSpecTabLabel(other);
+        html +=
+          '<button type="button" class="footer-switch-btn" data-target-spec="' + esc(other.id) + '"' +
+          ' title="Switch to ' + esc(label) + '"' +
+          ' aria-label="Switch to ' + esc(label) + '"' +
+          ' style="--btn-accent:' + esc(theme.color) + ';--btn-soft:' + esc(theme.softBg) + ';">' +
+          '<span class="footer-switch-dot" aria-hidden="true"></span>' +
+          '<span>' + esc(label) + '</span>' +
+          '<span aria-hidden="true">&rarr;</span>' +
+          '</button>';
+      }
+      dom.footerSwitchGroup.innerHTML = html;
+      dom.footerSwitchGroup.hidden = false;
     } else {
-      dom.footerSwitchBtn.hidden = true;
+      dom.footerSwitchGroup.innerHTML = '';
+      dom.footerSwitchGroup.hidden = true;
     }
+
+    var specCount = data.specs.length;
+    dom.openCompareBtn.textContent = specCount >= 3 ? 'Compare All ' + specCount + ' Specs' : 'Compare Specs';
   }
 
   /* ========================================================================
@@ -948,9 +1084,10 @@
         if (!target) continue;
         var targetSpec = getSpecById(target.spec);
         var isCross = target.spec !== plate.spec;
-        var connAccent = (targetSpec && targetSpec.color) || (target.spec === 'hbf' ? '#D97706' : '#DC2626');
-        var connSoft = (targetSpec && targetSpec.softBg) || (target.spec === 'hbf' ? '#FFFBEB' : '#FEF2F2');
-        var crossLabel = target.spec === 'hbf' ? 'OCP HBF \u00B7 Cross-Spec' : 'NVMe 2.4 \u00B7 Cross-Spec';
+        var targetTheme = getSpecTheme(targetSpec || target.spec);
+        var connAccent = targetTheme.color;
+        var connSoft = targetTheme.softBg;
+        var crossLabel = targetTheme.shortBadge + ' \u00B7 Cross-Spec';
 
         html +=
           '<button type="button" class="connection-btn" data-jump-plate="' + esc(target.id) + '"' +
@@ -994,7 +1131,7 @@
 
       if (p.imagePath) {
         html +=
-          '<img src="' + esc(p.imagePath) + '" alt="' + esc(p.title || '') + '" loading="lazy" decoding="async"' +
+          '<img src="' + esc(p.imagePath) + '" alt="' + esc(p.title || '') + '" loading="eager" decoding="async"' +
           ' onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">' +
           '<div class="card-thumb-fallback" hidden><span>' + esc(p.number || '') + '</span><span>3D CUTAWAY PENDING</span></div>';
       } else {
@@ -1119,21 +1256,57 @@
 
   function renderCompareModal() {
     var specs = getSpecs();
-    var html = '<div class="compare-grid">';
+    var html = '';
+
+    /* 1. Side-by-Side Architecture Comparison Table */
+    html += '<div class="compare-table-wrap"><table class="compare-spec-table"><thead><tr>';
+    html += '<th scope="col" class="compare-dim-th">Dimension</th>';
+    for (var h = 0; h < specs.length; h++) {
+      var hsp = specs[h];
+      var hTheme = getSpecTheme(hsp);
+      var hCount = getPlatesForSpec(hsp.id).length;
+      html +=
+        '<th scope="col" class="compare-col-th" style="--col-accent:' + esc(hTheme.color) + ';">' +
+        '<div class="compare-col-head">' +
+        '<span class="compare-col-title"><span class="compare-col-dot" aria-hidden="true"></span>' + esc(getSpecTabLabel(hsp)) + '</span>' +
+        '<span class="spec-badge" style="--badge-bg:' + esc(hTheme.color) + ';">' + esc(hCount) + ' plates</span>' +
+        '</div>' +
+        '<div class="compare-col-sub">' + esc(hsp.id === 'ocp' ? 'Published Jan 2026 \u00B7 253 pp' : (hsp.ratified || hsp.organization || '')) + '</div>' +
+        '</th>';
+    }
+    html += '</tr></thead><tbody>';
+
+    for (var r = 0; r < COMPARE_MATRIX.length; r++) {
+      var row = COMPARE_MATRIX[r];
+      html += '<tr><th scope="row">' + esc(row.dimension) + '</th>';
+      for (var c = 0; c < specs.length; c++) {
+        var cid = specs[c].id;
+        var cellText = row[cid] || specs[c].summary || '\u2014';
+        html += '<td>' + formatTechText(cellText) + '</td>';
+      }
+      html += '</tr>';
+    }
+    html += '</tbody></table></div>';
+
+    /* 2. Track Plate Catalog & Quick-Jump Cards */
+    html += '<div class="compare-grid' + (specs.length === 2 ? ' is-two-col' : '') + '">';
     for (var i = 0; i < specs.length; i++) {
       var sp = specs[i];
       var plates = getPlatesForSpec(sp.id);
-      var accent = sp.color || (sp.id === 'hbf' ? '#D97706' : '#DC2626');
-      var soft = sp.softBg || (sp.id === 'hbf' ? '#FFFBEB' : '#FEF2F2');
+      var theme = getSpecTheme(sp);
       var isCurrent = sp.id === state.specId;
+      var cardName = sp.id === 'ocp' ? 'OCP Datacenter NVMe\u00AE SSD Specification' : (sp.name || sp.shortName);
+      var cardVer = sp.id === 'ocp' ? 'Version 2.7' : (sp.version || '');
+      var cardRatified = sp.id === 'ocp' ? 'Published Jan 2026 \u00B7 253 pp' : sp.ratified;
+      var cardOrg = sp.id === 'ocp' ? 'OCP Storage \u00B7 Meta, Microsoft, HPE, Dell, Google' : sp.organization;
 
       html +=
-        '<div class="compare-track-card" style="--cmp-accent:' + esc(accent) + ';--cmp-soft:' + esc(soft) + ';">' +
+        '<div class="compare-track-card" style="--cmp-accent:' + esc(theme.color) + ';--cmp-soft:' + esc(theme.softBg) + ';--cmp-border:' + esc(theme.softBorder) + ';">' +
         '<div class="compare-track-head">' +
-        '<h3 class="compare-track-name">' + esc(sp.name || sp.shortName) + '</h3>' +
-        '<span class="spec-badge" style="--badge-bg:' + esc(accent) + ';">' + esc(sp.version || '') + '</span>' +
+        '<h3 class="compare-track-name">' + esc(cardName) + '</h3>' +
+        '<span class="spec-badge" style="--badge-bg:' + esc(theme.color) + ';">' + esc(cardVer) + '</span>' +
         '</div>' +
-        '<div class="compare-track-meta">' + esc([sp.ratified, sp.organization, plates.length + ' plates'].filter(Boolean).join(' \u00B7 ')) + '</div>' +
+        '<div class="compare-track-meta">' + esc([cardRatified, cardOrg, plates.length + ' plates'].filter(Boolean).join(' \u00B7 ')) + '</div>' +
         '<p class="compare-track-summary">' + formatTechText(sp.summary || '') + '</p>';
 
       if (plates.length) {
@@ -1141,8 +1314,10 @@
         for (var p = 0; p < plates.length; p++) {
           html +=
             '<li class="compare-plate-item">' +
+            '<button type="button" class="compare-plate-btn" data-compare-plate="' + esc(plates[p].id) + '">' +
             '<span class="compare-plate-num">' + esc(plates[p].number || (p + 1)) + '</span>' +
             '<span>' + esc(plates[p].title || '') + '</span>' +
+            '</button>' +
             '</li>';
         }
         html += '</ul>';
@@ -1150,7 +1325,7 @@
 
       html +=
         '<button type="button" class="compare-open-btn" data-compare-switch="' + esc(sp.id) + '">' +
-        (isCurrent ? 'Continue Exploring ' : 'Open ') + esc(sp.shortName || sp.name) + ' <span aria-hidden="true">&rarr;</span>' +
+        (isCurrent ? 'Continue Exploring ' : 'Open ') + esc(getSpecTabLabel(sp)) + ' <span aria-hidden="true">&rarr;</span>' +
         '</button>' +
         '</div>';
     }
@@ -1192,25 +1367,47 @@
       dom.gridWorkspace.hidden = true;
       destroyStageAnnotations();
 
-      dom.emptyStateCode.textContent = '0 MATCHING PLATES IN ' + (specObj.shortName || specObj.id).toUpperCase();
-      dom.emptyStateTitle.textContent = 'No plates match your filters in ' + (specObj.shortName || specObj.name);
-      dom.emptyStateDesc.textContent = state.searchQuery.trim()
-        ? 'No matches for "' + state.searchQuery.trim() + '" in this specification track.'
-        : 'No plates found in the selected category.';
+      var activeTrackLabel = getSpecTabLabel(specObj);
+      dom.emptyStateCode.textContent = specTotal === 0
+        ? '0 PLATES LOADED IN ' + activeTrackLabel.toUpperCase()
+        : '0 MATCHING PLATES IN ' + activeTrackLabel.toUpperCase();
+      dom.emptyStateTitle.textContent = specTotal === 0
+        ? 'Plates for ' + activeTrackLabel + ' are not yet loaded'
+        : 'No plates match your filters in ' + activeTrackLabel;
+      dom.emptyStateDesc.textContent = specTotal === 0
+        ? 'Switch to another loaded specification track or wait for this track catalog to finish loading.'
+        : (state.searchQuery.trim()
+          ? 'No matches for "' + state.searchQuery.trim() + '" in this specification track.'
+          : 'No plates found in the selected category.');
 
-      /* Smart Cross-Spec Match Hint (keeps tracks separated while guiding engineers!) */
-      var otherSpec = getOtherSpec(state.specId);
-      var otherMatches = (otherSpec && state.searchQuery.trim())
-        ? getFilteredPlates(otherSpec.id, 'all', state.searchQuery)
-        : [];
-      if (otherSpec && otherMatches.length) {
-        dom.emptyCrossSpecBtn.hidden = false;
-        dom.emptyCrossSpecBtn.setAttribute('data-cross-spec-id', otherSpec.id);
-        dom.emptyCrossSpecBtn.textContent =
-          'Found ' + otherMatches.length + ' ' + (otherMatches.length === 1 ? 'match' : 'matches') +
-          ' in ' + (otherSpec.shortName || otherSpec.name) + ' \u2014 Switch Track \u2192';
+      /* Smart Cross-Spec Match Hints across ALL other tracks (keeps tracks separated while guiding engineers!) */
+      var otherSpecs = getOtherSpecs(state.specId);
+      var trimmedQuery = state.searchQuery.trim();
+      var crossHtml = '';
+      if (trimmedQuery && otherSpecs.length) {
+        for (var oi = 0; oi < otherSpecs.length; oi++) {
+          var otherSp = otherSpecs[oi];
+          var otherMatches = getFilteredPlates(otherSp.id, 'all', trimmedQuery);
+          if (otherMatches.length) {
+            var hintTheme = getSpecTheme(otherSp);
+            crossHtml +=
+              '<button type="button" class="tech-btn cross-spec-hint-btn"' +
+              ' data-cross-spec-id="' + esc(otherSp.id) + '"' +
+              ' style="--hint-accent:' + esc(hintTheme.color) + ';--hint-soft:' + esc(hintTheme.softBg) + ';--hint-border:' + esc(hintTheme.softBorder) + ';">' +
+              '<span class="footer-switch-dot" style="background:' + esc(hintTheme.color) + ';" aria-hidden="true"></span>' +
+              '<span>Found ' + esc(otherMatches.length) + ' ' + (otherMatches.length === 1 ? 'match' : 'matches') +
+              ' in ' + esc(getSpecTabLabel(otherSp)) + ' \u2014 Switch Track \u2192</span>' +
+              '</button>';
+          }
+        }
+      }
+
+      if (crossHtml) {
+        dom.emptyCrossSpecList.innerHTML = crossHtml;
+        dom.emptyCrossSpecList.hidden = false;
       } else {
-        dom.emptyCrossSpecBtn.hidden = true;
+        dom.emptyCrossSpecList.innerHTML = '';
+        dom.emptyCrossSpecList.hidden = true;
       }
 
       if (state.lightboxOpen) closeLightbox();
@@ -1443,8 +1640,10 @@
     dom.resetFiltersBtn.addEventListener('click', resetFilters);
     dom.emptyResetBtn.addEventListener('click', resetFilters);
 
-    dom.emptyCrossSpecBtn.addEventListener('click', function () {
-      var targetSpecId = dom.emptyCrossSpecBtn.getAttribute('data-cross-spec-id');
+    dom.emptyCrossSpecList.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('[data-cross-spec-id]');
+      if (!btn) return;
+      var targetSpecId = btn.getAttribute('data-cross-spec-id');
       if (targetSpecId) {
         selectSpec(targetSpecId, { keepSearch: true });
       }
@@ -1537,8 +1736,10 @@
     dom.lightboxBackdrop.addEventListener('click', closeLightbox);
 
     /* Footer Quick Track Switch & Compare Modal */
-    dom.footerSwitchBtn.addEventListener('click', function () {
-      var targetSpec = dom.footerSwitchBtn.getAttribute('data-target-spec');
+    dom.footerSwitchGroup.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('.footer-switch-btn[data-target-spec]');
+      if (!btn) return;
+      var targetSpec = btn.getAttribute('data-target-spec');
       if (targetSpec) {
         selectSpec(targetSpec);
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1550,6 +1751,13 @@
     dom.compareBackdrop.addEventListener('click', closeCompareModal);
 
     dom.compareModalBody.addEventListener('click', function (ev) {
+      var plateBtn = ev.target.closest('[data-compare-plate]');
+      if (plateBtn) {
+        var plateId = plateBtn.getAttribute('data-compare-plate');
+        closeCompareModal();
+        jumpToPlate(plateId);
+        return;
+      }
       var btn = ev.target.closest('[data-compare-switch]');
       if (!btn) return;
       var targetSpec = btn.getAttribute('data-compare-switch');
@@ -1632,6 +1840,7 @@
     dom.specOrgBadge = $('spec-org-badge');
     dom.nvmeEssdCta = $('nvme-essd-cta');
     dom.specSourceRef = $('spec-source-ref');
+    dom.ocpSystemCta = $('ocp-system-cta');
     dom.categoryFilterPills = $('category-filter-pills');
     dom.specSearchInput = $('spec-search-input');
     dom.searchClearBtn = $('search-clear-btn');
@@ -1645,7 +1854,7 @@
     dom.emptyStateTitle = $('empty-state-title');
     dom.emptyStateDesc = $('empty-state-desc');
     dom.emptyResetBtn = $('empty-reset-btn');
-    dom.emptyCrossSpecBtn = $('empty-cross-spec-btn');
+    dom.emptyCrossSpecList = $('empty-cross-spec-list');
 
     dom.carouselWorkspace = $('carousel-workspace');
     dom.filmstripPrev = $('filmstrip-prev');
@@ -1706,9 +1915,7 @@
     dom.compareModalBody = $('compare-modal-body');
 
     dom.footerEdition = $('footer-edition');
-    dom.footerSwitchBtn = $('footer-switch-spec-btn');
-    dom.footerSwitchDot = $('footer-switch-dot');
-    dom.footerSwitchLabel = $('footer-switch-label');
+    dom.footerSwitchGroup = $('footer-switch-group');
     dom.openCompareBtn = $('open-compare-btn');
   }
 

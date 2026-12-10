@@ -4,6 +4,7 @@
    Attaches window.SPEC_DATA covering:
      - NVM Express Base Specification Revision 2.4 (July 31, 2026) — 8 Plates
      - OCP High Bandwidth Flash (HBF) Architecture Spec v0.7.0 (Aug 2026) — 8 Plates
+     - OCP Datacenter NVMe® SSD Specification Version 2.7 (Jan 2026) — 8 Plates
    ===================================================================== */
 (function () {
   'use strict';
@@ -11,8 +12,9 @@
   window.SPEC_DATA = {
     meta: {
       brand: 'SpecLab',
-      tagline: 'Interactive 3D Industry Specification Explorer — NVMe 2.4 & OCP HBF v0.7.0',
-      edition: '2026 Specification Reference · 16 3D Plates'
+      tagline: 'Interactive 3D Industry Specification Explorer — NVMe Base Rev. 2.4, OCP HBF v0.7.0 & OCP Datacenter NVMe SSD v2.7',
+      edition: '2026 Specification Reference · 24 3D Plates',
+      totalPlates: 24
     },
 
     specs: [
@@ -52,6 +54,26 @@
           { id: 'topologies', label: 'Topologies' },
           { id: 'commands', label: 'Protocols & Buffers' },
           { id: 'layouts', label: 'Stack, Geometry & MMIO' }
+        ]
+      },
+      {
+        id: 'ocp',
+        shortName: 'OCP DSSD · v2.7',
+        name: 'OCP Datacenter NVMe® SSD Specification',
+        version: 'Version 2.7',
+        ratified: 'Jan 2026 (v2.7 Final)',
+        organization: 'OCP Storage · Meta, Microsoft, HPE, Dell, Google',
+        color: '#059669',
+        softBg: '#ECFDF5',
+        badgePrefix: 'O',
+        summary: '253-page hyperscale datacenter SSD overlay atop NVMe 2.2+ standardizing EDSFF/E2 form factors, C0h–CAh log pages, Active/Static Latency Monitor, Telemetry DA1/DA2 with 16 Event FIFOs, C0h–CBh Features, PLP/FDP/DIX/DIF, NVMe-MI OOB management, and SPDM/TCG Zero-Trust Security.',
+        sourceRef: 'OCP Datacenter NVMe® SSD Specification Version 2.7 (01082026 · 253 pp · Hyperscale SSD Extensions & Compliance)',
+        categories: [
+          { id: 'all', label: 'All OCP DSSD (8)' },
+          { id: 'principles', label: 'Principles & Profiles' },
+          { id: 'layouts', label: 'Log Pages & Telemetry' },
+          { id: 'commands', label: 'Features & Latency' },
+          { id: 'topologies', label: 'Power, OOB & Security' }
         ]
       }
     ],
@@ -964,6 +986,470 @@
           { targetId: 'hbf-07', relation: 'Thermal Halt Status (0x9) & Retention ECC Impact' },
           { targetId: 'hbf-01', relation: 'HBM + HBF Heterogeneous AI Memory Tiering' },
           { targetId: 'nvme-07', relation: 'Parallel: AI Tier Placement vs NVMe FDP Placement' }
+        ]
+      },
+
+      /* ===============================================================
+         TRACK 3: OCP DATACENTER NVMe® SSD SPECIFICATION v2.7 (8 PLATES)
+         =============================================================== */
+      {
+        id: 'ocp-01',
+        spec: 'ocp',
+        number: 'O01',
+        category: 'principles',
+        acronym: 'FORM FACTORS',
+        title: 'OCP DSSD Compliance Stack, EDSFF Form Factors (E1.S / E1.L / E3 / E2 / U.2 / M.2) & Device Profiles',
+        subtitle: 'Hyperscale NVMe 2.2+ controller contract, DSSD UUID arbitration, six datacenter mechanical/thermal form factors including v2.7 E2, and A/B factory profiles.',
+        specSection: 'OCP DSSD Spec v2.7 · §4.1–4.4, §10, §13',
+        imagePath: 'assets/images/ocp-01-formfactors.png',
+        accentColor: '#059669',
+        aliases: [
+          'OCP DSSD', 'v2.7', 'EDSFF', 'E1.S', 'E1.L', 'E3', 'E2', 'SFF-TA-1042',
+          'U.2', 'U.3', 'SFF-8639', 'M.2', 'UUID', 'CNS 17h', 'NVMe-CFG-5',
+          'NVMe-CFG-6', 'Device Profiles', 'DP-CFG', 'PWR-6', 'SRIS', 'Cold Plate'
+        ],
+        specs: [
+          { label: 'Base NVMe Floor', value: 'Base 2.2 · NVM 1.1 · PCIe 1.2' },
+          { label: 'Queue Contract', value: '≥ 1,023 Pairs · QD ≥ 1,024' },
+          { label: 'DSSD UUID (17h)', value: 'C194D55B-…-8F56BE6F' },
+          { label: 'Form Factors (§10)', value: 'M.2 · E1.S/L · E3 · E2 · U.2/3' }
+        ],
+        principle: 'The `OCP Datacenter NVMe SSD Specification v2.7` (co-authored by Meta, Microsoft, HPE, Dell Technologies, and Google) layers a strict hyperscale compliance contract atop `NVMe Base 2.2+`, `NVM Command Set 1.1+`, `PCIe Transport 1.2+` (`NVMe-1`), and `PCIe Base 5.0+` (`GFF-1`, or `6.2+` for Gen6 E3 via `FFE3-6`). To prevent collisions among vendor-specific opcodes, §4.4.3 mandates `Identify UUID List (CNS 17h)` carrying the big-endian DSSD UUID `C194D55B-E094-4794-A21D-29998F56BE6F` (`UUID-1`, Identifier Association `00b`) so `Get Log Page`, `Set/Get Features`, and Persistent Event Log entries bind unambiguously to OCP semantics (`UUID-2..6`). Controller minimums enforce `QD ≥ 1,024` per SQ (`NVMe-CFG-5`), `≥ 1,023` I/O queue pairs (`NVMe-CFG-6`), `MDTS ≥ 256 KiB` (`NVMe-CFG-2`), `CAP.DSTRD = 0h` (`NVMe-CFG-9`) on a 4,096B boundary, `64B SQE` / `16B CQE`, zero Host Memory Buffer (`NVMe-CFG-19`), and `CAP.CRMS.CRIMS = 0b` (`NVMe-CFG-20`). Section 10 standardizes six form factors (`M.2`, `E1.S`, `E1.L`, `E3`, new v2.7 `E2` per `SFF-TA-1042` with block/plane/die fault protection, and `SFF-8639 U.2/U.3`), universal `≤ 5 W` EU Lot 9 idle power (`PWR-6`), and `1 s` MAP / `100 us` peak power envelopes (`PCM-1..3`), while §13 (`DP-CFG-1..13`) lets hyperscalers order firmware-configured `Setting A` vs `Setting B` device profiles without spawning custom SKUs.',
+        example: 'When a Linux host enumerates a new v2.7 `E2` (`SFF-TA-1042`) PCIe Gen5 x4 SSD with a `1C` connector and secondary cold-plate mount (`FFE2-15`), it issues `Identify (CNS 17h)` and matches `C194D55B-E094-4794-A21D-29998F56BE6F` at `UUID Index 1`. Reading `CAP` confirms `DSTRD = 0h`, `MQES ≥ 1023`, and `NPS` descriptors bounded by `PCI-SIG Slot Power Limit` (`PWR-7`), while `DP-CFG` Setting A ships factory-formatted at `4,096B` LBAs (`DP-CFG-1`), `16` namespaces (`DP-CFG-2`), `≤ 1 s` Identify-ready / `≤ 10 s` I/O-ready (`DP-CFG-8/9`), in-band `Lockdown` enabled (`DP-CFG-11`), and `Max PCIe Interface Config (FID CBh)` enabled (`DP-CFG-13`).',
+        fields: [
+          'Hyperscale Storage Engineering',
+          'NVMe Architecture',
+          'Mechanical & Thermal Design',
+          'Hardware Compliance & Validation'
+        ],
+        layoutTable: {
+          title: 'OCP DSSD v2.7 Form Factor Matrix (§10) & Factory Device Profiles (§13 DP-CFG)',
+          columns: ['Form Factor / Profile', 'Governing Standard', 'Interface & Power Envelope', 'Verified OCP v2.7 Requirements'],
+          rows: [
+            ['`M.2` (§10.4)', 'PCIe M.2 Rev 4.2+ (`22x80/110`)', '`≥ Gen4 x4` · `≤ 8.25 W` MAP', 'M-key; `1.5 mm` bot / `3.2 mm` top; block+plane protection; touch `≤ 80 °C` (`FFM2-15`)'],
+            ['`E1.S` (§10.5)', '`SFF-TA-1006` (`9.5/15/25 mm`)', '`≥ Gen4 x4` · `1C` · Air + Cold Plate', '`PWRDIS` + amber/green LEDs; v2.7 `FFE1S-16` 9.5 mm secondary cold plate; `≤ 80 °C`'],
+            ['`E1.L` (§10.6)', '`SFF-TA-1007` (`9.5/18 mm`)', '`≥ Gen4 x4` · `1C` · SMBus 3.2', 'Block+plane protection; `PWRDIS`; `3.3 V` SMBus (`SFF-TA-1009` 4.1+); touch `≤ 80 °C`'],
+            ['`E3` (§10.7)', '`SFF-TA-1008` / `SFF-TA-1009`', '`PCIe 5.0+` (Gen6 `PCIe 6.2+`)', 'Mandatory `SRIS` switching on power cycle / `PERST#` (`FFE3-3`); host-activity LED (`FFE3-5`)'],
+            ['`E2` (v2.7 §10.9)', '`SFF-TA-1042` (New in v2.7)', '`≥ Gen5 x4` · `1C` · Air + Cold Plate', 'Block + plane + die-level fault protection (`FFE2-5..7`); secondary cold plate (`FFE2-15`)'],
+            ['`U.2 / U.3` (§10.8)', '`SFF-TA-1001` 1.1+ / `SFF-8639` 4.0+', '`SRIS` + Common Clock Switch', 'Pin 11 active-low (`<0.3 V`) 50 ms on/off host-activity LED (`FF8639-3/4`)'],
+            ['`DP-CFG-1..13` (§13)', 'Factory Setting `A` vs `B`', '`≤ 5 W` Idle (`PWR-6`) · `PCM-1..3`', 'Selects `4K`/`512B`, `16`/`16/TB` NS, `1`/`3 mo` ret, Basic Mgmt, `10s`/`60s` Ready, `Lockdown`, `CBh`']
+          ]
+        },
+        submodules: [
+          { name: 'NVMe 2.2+ & PCIe 5.0/6.2 Compliance Core', role: 'Enforces ≥1,023 queue pairs, QD ≥1,024, MDTS ≥256 KiB, and CAP.DSTRD=0h', color: '#059669' },
+          { name: 'DSSD UUID Resolver (CNS 17h)', role: 'Advertises C194D55B-E094-4794-A21D-29998F56BE6F for OCP Logs and Features', color: '#047857' },
+          { name: 'EDSFF / E2 / U.2 / M.2 Mechanical Suite', role: 'Standardizes 1C/SFF-8639 connectors, SRIS, PWRDIS, LEDs, and cold-plate cooling', color: '#0284C7' },
+          { name: 'MAP / Peak Power & EU Lot 9 Idle Governor', role: 'Bounds 1s MAP, 100us peak (1.3x–1.5x), Slot Power Limit, and ≤5W idle', color: '#D97706' },
+          { name: 'Device Profile Configurator (DP-CFG-1..13)', role: 'Applies Setting A/B factory presets across sector size, NS count, Ready, and CBh', color: '#7C3AED' }
+        ],
+        connections: [
+          { targetId: 'ocp-02', relation: 'OCP DSSD Log Page Map (C0h–CAh) & SMART Extended' },
+          { targetId: 'ocp-05', relation: 'DSSD Features (C0h–CBh) incl. v2.7 CAh & CBh' },
+          { targetId: 'nvme-03', relation: 'Base NVMe Queue Rings, Doorbell Stride & WRR' }
+        ]
+      },
+
+      {
+        id: 'ocp-02',
+        spec: 'ocp',
+        number: 'O02',
+        category: 'layouts',
+        acronym: 'LOG PAGES C0–C9',
+        title: 'OCP DSSD Log Page Map (C0h–C9h) & SMART / Health Extended Log (LID C0h) Layout',
+        subtitle: 'Complete vendor-specific DSSD log page registry and 512-byte little-endian SMART Extended binary layout with v2.7 media, power, and firmware fields.',
+        specSection: 'OCP DSSD Spec v2.7 · §4.8.4–4.8.6, §4.8.10–4.8.15',
+        imagePath: 'assets/images/ocp-02-logpages.png',
+        accentColor: '#047857',
+        aliases: [
+          'LID C0h', 'SMART Extended', 'Log Page Map', 'C0h', 'C1h', 'C3h', 'C4h',
+          'C5h', 'C6h', 'C7h', 'C9h', 'CAh', 'GUID', 'AFD514C9', 'WAF',
+          'Bad NAND Blocks', 'XOR Recovery', 'Soft ECC', 'Capacitor Health', 'SMART-1'
+        ],
+        specs: [
+          { label: 'DSSD Log Range', value: 'LID C0h–CAh (9 Active)' },
+          { label: 'SMART Ext Size', value: '512 Bytes (Version 0006h)' },
+          { label: 'C0h Log GUID', value: 'AFD514C9-…-2810AFC5' },
+          { label: 'Counter Rules', value: 'LE · Persistent · Saturating' }
+        ],
+        principle: 'OCP DSSD v2.7 defines nine active vendor-specific log pages (`§4.8.4`, accessed with DSSD `UUID Index` or `0h`): `C0h` SMART / Health Information Extended (`512B`, Controller), `C1h` Error Recovery (`512B`, Subsystem), `C3h` Latency Monitor (`4,096B`, Controller), `C4h` Device Capabilities (`4,096B`, Subsystem, v`0002h` with 127 DSSD Power State Descriptors and v2.7 `DCLP-13` FIPS 140 status), `C5h` Unsupported Requirements (`4,096B`, up to `253` alphabetical 16B ASCII Requirement IDs), `C6h` Hardware Component (variable size listing ASIC, PMIC, DRAM, NAND, and PCB date/lot descriptors starting at byte `64`), `C7h` TCG Configuration (`512B`, v`0003h`), `C9h` Telemetry String (variable Dwords), and `CAh` Latency Monitor Debug Telemetry (`C2h` is obsolete, `C8h` reserved). Requirement `GLP-ACC-1` overrides NVMe Base rules so `C0h`, `C1h`, `C4h`, `C5h`, `C6h`, and `C7h` remain readable during `Format NVM` and `Sanitize`. All DSSD log fields are little-endian (`SLOG-3`), saturating (`SLOG-2`), power-cycle persistent (`SLOG-1`), non-blocking (`SLOG-6`), and refreshed at least every 10 minutes (`SLOG-7`). Anchoring fleet health monitoring, `LID C0h` (`Version 0006h`, GUID `AFD514C9-7C6F-4F9C-A4F2-BFEA2810AFC5`) exposes exact physical NAND write/read bytes for real-time WAF, retired user/system/in-use blocks, XOR/Soft-ECC/E2E counts, thermal throttle history, PCIe correctable errors, incomplete shutdowns, capacitor margin, and v2.7 power/die/firmware metadata.',
+        example: 'A hyperscale fleet daemon polls `nvme ocp smart-add-log /dev/nvme0n1` (`Get Log Page LID=C0h, UUID Index=1`, 512 bytes) every 5 minutes without stalling active I/O (`SLOG-6`). Dividing `Bytes 015:000` (`Physical Media Units Written = 48.0 TiB`) by `LID 02h` Host Data Units Written (`32.0 TiB`) yields exact device `WAF = 1.50x`. Checking `Bytes 103:98` confirms `DSSD Spec 2.7.0.0` (`02h / 0007h / 0000h / 00h`), `Bytes 129:128` verifies `Capacitor Health = 114%`, `Byte 120` shows `% Free Blocks = 82%`, `Bytes 263:262` reads `18 W` Current Average Power (`SMART-47`), and `Bytes 511:496` validates GUID `AFD514C9-7C6F-4F9C-A4F2-BFEA2810AFC5` (`Version 0006h`).',
+        fields: [
+          'Hyperscale Storage Engineering',
+          'Firmware & Validation',
+          'Reliability & RAS Engineering',
+          'NVMe Architecture'
+        ],
+        layoutTable: {
+          title: 'Verified SMART / Health Extended Log Page (LID C0h · 512 Bytes · Ver 0006h)',
+          columns: ['Byte Offset', 'Field Symbol & Req ID', 'Size / Format', 'OCP DSSD v2.7 Verified Specification Semantics'],
+          rows: [
+            ['`015:000` / `031:016`', '`Physical Media Written / Read` (`SMART-1/2`)', '16 B + 16 B LE', 'Total user+meta bytes written/read on NAND; directly computes device `WAF`'],
+            ['`039:032` / `047:040`', '`Bad User / System NAND Blocks` (`SMART-3/4`)', '2 × (6B Raw + 2B Norm)', 'Retired block counts + remaining spare `%` (`64h`=100% factory; `SMART-52` `365:358` in-use dies)'],
+            ['`055:048` .. `079:072`', '`XOR` / `UECC` / `Soft ECC` / `E2E` (`SMART-5..8`)', '4 × 8 B Saturating', 'NAND XOR invokes, uncorrectable reads, >L1 ECC recoveries, and internal DRAM/SRAM E2E counts'],
+            ['`097:096` / `103:098`', '`Thermal Throttle` & `DSSD Ver` (`SMART-12/13`)', '2 B / 6 B', 'Byte `96` events, `97` status (`00h–03h`); Spec Version `02h` / `0007h` / `0000h` / `00h`'],
+            ['`111:104` .. `129:128`', '`PCIe Corr` / `Inc Shut` / `%Free` / `Cap` (`14–19`)', '8B / 4B / 1B / 2B', 'Runtime PCIe corr errs, incomplete shutdowns, erased spare `%`, PLP hold-up margin `%`'],
+            ['`135:134` .. `269:264`', '`Bad Die` / `SVN` / `FF` / `Power` (`SMART-22..48`)', 'Mixed LE Fields', 'Proactive die retire (`135:134`), FW `SVN` (`151:144`), Form Factor (`223`), Avg W & kWh (`269:262`)'],
+            ['`495:494` / `511:496`', '`Log Version` & `Log Page GUID` (`SMART-27/28`)', '2 B + 16 B', 'Version `0006h` + GUID `AFD514C9-7C6F-4F9C-A4F2-BFEA2810AFC5` (`C4h–C9h` carry unique GUIDs)']
+          ]
+        },
+        submodules: [
+          { name: 'DSSD Log Page Router (LID C0h–CAh)', role: 'Dispatches UUID-indexed C0h–CAh log reads and enforces GLP-ACC-1 sanitize access', color: '#047857' },
+          { name: 'SMART Extended Media & ECC Bank (000–095)', role: 'Tracks 128-bit NAND written/read bytes, retired blocks, XOR, Soft ECC, and E2E counts', color: '#059669' },
+          { name: 'Health, PCIe, PLP & Power Telemetry (096–269)', role: 'Records thermal throttles, PCIe corr errs, Capacitor Health %, SVN, and kWh power', color: '#D97706' },
+          { name: 'Capabilities & Unsupported Registry (C4h / C5h)', role: 'Publishes 127 DSSD Power States, FIPS status (DCLP-13), and up to 253 unsupported IDs', color: '#0284C7' },
+          { name: 'Hardware Component & GUID Verifier (C6h / 494–511)', role: 'Enumerates ASIC/PMIC/DRAM/NAND lot descriptors and stamps per-log Version/GUIDs', color: '#7C3AED' }
+        ],
+        connections: [
+          { targetId: 'ocp-04', relation: 'Overlay of C0h/02h/09h Stats inside Telemetry DA1' },
+          { targetId: 'ocp-05', relation: 'Error Recovery Log (C1h) & Clear PCIe Errs (FID C3h)' },
+          { targetId: 'ocp-06', relation: 'PLP Capacitor Health, Thermal Throttling & Endurance' }
+        ]
+      },
+
+      {
+        id: 'ocp-03',
+        spec: 'ocp',
+        number: 'O03',
+        category: 'commands',
+        acronym: 'LATENCY C3h/C5h',
+        title: 'Latency Monitor (FID C5h / LID C3h): Active vs. Static Buckets, Thresholds & Debug Triggers',
+        subtitle: 'Hardware-timed SQ-fetch-to-CQ-write outlier histograms across 4 buckets, 3 command classes, periodic Active-to-Static rollovers, and CAh debug captures.',
+        specSection: 'OCP DSSD Spec v2.7 · §4.8.8–4.8.9, §4.15.11, §22',
+        imagePath: 'assets/images/ocp-03-latency-monitor.png',
+        accentColor: '#059669',
+        aliases: [
+          'Latency Monitor', 'LID C3h', 'FID C5h', 'LID CAh', 'Active Buckets',
+          'Static Buckets', 'Threshold A', 'Threshold B', 'Threshold C', 'Threshold D',
+          'Active Measured Latency', 'Latency Stamp', 'Debug Log Trigger', 'LMDATA-1',
+          'LMDATA-38', 'QoS Outliers', 'Tail Latency', 'Active Bucket Timer'
+        ],
+        specs: [
+          { label: 'Histogram Matrix', value: '4 Buckets × 3 Cmd Classes' },
+          { label: 'Default Thresholds', value: '05h / 13h / 1Eh / 2Eh (×5ms)' },
+          { label: 'Log Size / Version', value: '4,096 B (v2.7) · Ver 0005h' },
+          { label: 'Debug Log Target', value: 'LID CAh (Host-Init Format)' }
+        ],
+        principle: 'Production tail-latency debugging requires proving whether a QoS outlier originated inside the SSD or the host stack. OCP DSSD `Latency Monitor` (`FID C5h` / `LID C3h`, §4.8.8–4.8.9, §4.15.11, §22) measures every `Read (02h)`, `Write (01h)`, and `Deallocate/TRIM (09h, AD=1)` command strictly from controller SQ fetch to CQE write and sorts outliers into four saturating `Active Buckets` bounded by four strictly ascending thresholds (`A < B < C < D`, `LMLOG-11`, 5 ms increments where `00h = 5 ms`..`FFh = 1.280 s`; defaults `05h`, `13h`, `1Eh`, `2Eh`): `Bucket 0` counts `[A,B)`, `Bucket 1` `[B,C)`, `Bucket 2` `[C,D)`, and `Bucket 3` `≥ D`. Each of the 12 counters pairs atomically with a 1 ms-resolution `Measured Latency` and an 8B `Latency Stamp` (NVMe `FID 0Eh` wall clock or Power-on Hours), configured per-counter via `Active Latency Configuration (11:10)` to latch either the first outlier (`0b`) or maximum outlier (`1b`, paced by `Active Latency Minimum Window` default `0Ah` = 1 s). Whenever `Active Bucket Timer` hits `Active Bucket Timer Threshold` (default `07E0h` = 7 days), all Active fields roll over into `Static Buckets` (`240–425`) and Active clears within `≤ 3 s` (§22.5.3). In v2.7, `LMDATA-1 Bit 3` standardizes `Latency Monitor Debug Telemetry Log (LID CAh)` in Host-Initiated Telemetry format (`Byte 00 = CAh`, `THS = 01h`, cleared solely via `FID C5h` `Discard Debug Log`), `LMDATA-35` bumps to `0005h`, and `LMDATA-38` expands `LID C3h` to `4,096` bytes (`4095:512` reserved zero).',
+        example: 'To catch >100 ms read spikes in a database cluster, an operator sends `Set Features (FID=C5h)` with a 4,096B PRP buffer setting `Active Thresholds A/B/C/D = 03h/09h/13h/27h` (20/50/100/200 ms), `Active Latency Config = 0FFFh` (track max latency), `Debug Log Trigger Enable = 0240h` (Bucket 2 & 3 Reads), and `Active Bucket Timer Threshold = 000Ch` (1-hour rollovers). When a garbage-collection conflict delays a 4 KiB Read to `142 ms`, `Active Bucket 2 Read Counter` increments, `Active Measured Latency 6 (203:202)` latches `008Eh` (`142 ms`) with its `Active Latency Stamp 6 (143:136)`, and the trigger latches `LID CAh` (`Debug Counter Trigger Source Bit 6 = 1b`) until the host reads `CAh` and clears it without resetting counters via `LMDS-9 Discard Debug Log = 02h`.',
+        fields: [
+          'Hyperscale Storage Engineering',
+          'Performance & QoS Engineering',
+          'Firmware & Validation',
+          'NVMe Architecture'
+        ],
+        layoutTable: {
+          title: 'Latency Monitor Log Page (LID C3h · Ver 0005h) & FID C5h Control Fields',
+          columns: ['Byte Offset', 'Field Symbol & Req ID', 'Size / Default', 'OCP DSSD v2.7 Specification Semantics'],
+          rows: [
+            ['`000`', '`Feature Status` (`LMDATA-1`)', '1 B (`07h` def)', 'Bit 0 Enable, Bit 1 Mode 1, Bit 2 Meas Lat, v2.7 Bit 3 `CAh` Host-Init Telemetry format'],
+            ['`005:002`', '`Active Timer` & `Threshold` (`LMDATA-3/4`)', '2 B + 2 B (`07E0h`)', '5-min ticks (`07E0h`=7d); match atomically moves Active -> Static and restarts in `≤ 3 s`'],
+            ['`009:006` / `012:010`', '`Thresholds A–D` / `Config` / `Window` (`5–10`)', '4B / 2B / 1B', '`A<B<C<D` (`05h/13h/1Eh/2Eh` ×5ms); 12b Mode (`0FFFh` max); Min Window `0Ah` (1s)'],
+            ['`095:032` / `217:096`', '`Active Buckets 0–3`, `Stamps` & `Latencies`', '64B + 96B + 26B', '12 saturating 32b Read/Write/TRIM counters + 8B Timestamps + 16b 1 ms Measured Latencies'],
+            ['`303:240` / `425:304`', '`Static Buckets 0–3`, `Stamps` & `Latencies`', '64B + 96B + 26B', '16B-aligned previous-interval snapshot preserved across safe/unsafe power cycles (`LMLOG-1`)'],
+            ['`464:448`', '`Debug Trigger`, `Lat`, `Stamp`, `Ptr`, `Src` (`28–33`)', '17 B Control/Latch', '12b Trigger Mask, latched 1 ms latency/stamp, `Debug Log Pointer = CAh`, 1-hot Trigger Source'],
+            ['`495:494` .. `4095:512`', '`Ver 0005h`, `GUID` & `v2.7 Pad` (`LMDATA-35/36/38`)', '2B + 16B + 3,584B', 'GUID `85D45E58-D4E6-4370-9C6C-84D08CC07A92`; `LMDATA-38` expands total log to `4,096 B`']
+          ]
+        },
+        submodules: [
+          { name: 'SQ-Fetch-to-CQE Hardware Latency Timer', role: 'Timestamps Read (02h), Write (01h), and TRIM (09h) completions at 1 ms resolution', color: '#059669' },
+          { name: '4-Threshold Comparator & Active Bucket Array', role: 'Routes outliers into Buckets 0–3 and latches First vs Max latency/timestamp pairs', color: '#047857' },
+          { name: 'Timer-Driven Active-to-Static Snapshot Engine', role: 'Atomically moves 16B-aligned Active blocks to Static on timer expiry and persists on power loss', color: '#0284C7' },
+          { name: 'Debug Trigger & LID CAh Telemetry Capture', role: 'Latches first enabled outlier into Host-Initiated Telemetry format Debug Log (CAh)', color: '#D97706' },
+          { name: 'FID C5h Config & Non-Destructive Discard Unit', role: 'Loads 4,096B LMDS settings and supports LMDS-9=02h debug-only log clearing', color: '#7C3AED' }
+        ],
+        connections: [
+          { targetId: 'ocp-04', relation: 'Host-Initiated Telemetry Format Used by LID CAh' },
+          { targetId: 'ocp-05', relation: 'FID C5h & Event Injection Latency Spike (000Eh/001Eh)' },
+          { targetId: 'ocp-02', relation: 'DSSD Log Page Registry (C0h–CAh) & Persistence Rules' }
+        ]
+      },
+
+      {
+        id: 'ocp-04',
+        spec: 'ocp',
+        number: 'O04',
+        category: 'layouts',
+        acronym: 'TELEMETRY DA1/2',
+        title: 'Host & Controller Telemetry: Data Areas 1–2, Statistic Descriptors & 16 Event FIFOs',
+        subtitle: 'Standardized zero-impact DA1 vs. deep-debug DA2 telemetry layout, 128B Reason Identifiers, v2.7 Context Descriptors, 16 Event FIFOs, and C9h String decoding.',
+        specSection: 'OCP DSSD Spec v2.7 · §4.8.15, §4.9, §4.15.17',
+        imagePath: 'assets/images/ocp-04-telemetry.png',
+        accentColor: '#047857',
+        aliases: [
+          'Telemetry', 'Data Area 1', 'Data Area 2', 'LID 07h', 'LID 08h', 'LID C9h',
+          'FID C8h', 'Reason Identifier', 'Statistic Descriptor', 'Context Statistic Descriptor',
+          'Event FIFO', '16 FIFOs', 'Telemetry String Log', 'Debug Profiles',
+          'SMBUS Debug Class', 'MCTP Debug Class', 'BA560A9C', 'TEL-5'
+        ],
+        specs: [
+          { label: 'DA1 SLA (Prof 0)', value: '32 KiB · <1ms Typ / <5ms Max' },
+          { label: 'Event FIFO Pool', value: 'Up to 16 Independent FIFOs' },
+          { label: 'DA1 Format / GUID', value: 'v3.1 · BA560A9C-…-87E64EFA' },
+          { label: 'String / Profiles', value: 'LID C9h + FID C8h (≥ 2 Prof)' }
+        ],
+        principle: 'OCP DSSD §4.9 standardizes a self-describing, vendor-agnostic structure inside both `Telemetry Host-Initiated (LID 07h)` and `Controller-Initiated (LID 08h)` logs (NVM Subsystem scope, `TEL-22`). After the 512B NVMe header — whose 128B `Reason Identifier` (`§4.9.8`, `TELRI-1..6`) persists `Error ID`, source `File ID`, and `Line Number` across power cycles — the payload partitions cleanly by I/O impact: `Data Area 1 (DA1)` (`32,768 B` default, Last Block `0040h`, `<1 ms` typical / `<5 ms` max I/O impact, refreshed every `≤ 10 min`) streams periodic monitoring stats overlaying `C0h`/`02h`/`09h` counters (`Host Hint Type 1`, `TEL-23..25`); `Data Area 2 (DA2)` captures deeper latency-impacting traces; and `DA3`/`DA4` carry optional vendor-unique or encrypted root-cause dumps (`TEL-5/9/26`). DA1 opens with a `v3.1` Table of Contents (`GUID BA560A9C-3043-424C-BC73-719D87E64EFA`) locating `Statistic Buffers` and up to `16 independent Event FIFOs` across DA1/DA2. Every counter uses an 8B-header `Statistic Descriptor` (`STATF-1..6`), extended in v2.7 (`§4.9.12`) with `Context Statistic Descriptors` (`6Dh` Namespace, `6Eh` Controller, `6Fh` Queue ID) encapsulating per-entity metrics. Event FIFOs log structured `Event Descriptors` across Classes `01h–0Bh` plus new v2.7 `0Ch` SMBUS/I2C/I3C Debug and `0Dh` MCTP Debug, decoded via `Telemetry String Log (LID C9h)` and tuned dynamically via `FID C8h` Debug Profiles (`≥ 2` profiles, `TEL-16..18`).',
+        example: 'After an intermittent BMC out-of-band hang, an engineer switches the SSD from `Telemetry Profile 0` (32 KiB low-impact monitoring) to `Profile 1` (maximum debuggability, `TEL-18`) using `Set Features (FID=C8h, TPS=01h)` and pulls `LID 07h` (`DA1 + DA2`) alongside `LID C9h` (`GUID B13A8369-1A8F-408B-9EA4-95940057AA44`). Parsing DA1 bytes `160–175` locates `Event FIFO 12` in DA2 (`02h`), where v2.7 `Event Class 0Dh (MCTP Debug)` records `Event ID 0000h` (`Dropped Packet: Bad Integrity`), `Transport = 05h (I3C)`, and the captured 32-bit `MCTP Transport Header` (`EVC-MCTP-7`), while a `6Fh Queue ID Context Statistic Descriptor` isolates queue-level timeouts on `CNTLID 1 / SQID 4` — all decoded automatically by `nvme-cli >= 2.10` (`TEL-14`).',
+        fields: [
+          'Hyperscale Storage Engineering',
+          'Firmware & Validation',
+          'Telemetry & Observability',
+          'NVMe Architecture'
+        ],
+        layoutTable: {
+          title: 'OCP DSSD v2.7 Telemetry Data Area 1–2 Structure, Context Stats & Event Classes',
+          columns: ['Region / Code', 'Structure / Class Name', 'Offset / Size', 'OCP DSSD v2.7 Specification Semantics'],
+          rows: [
+            ['Header `384:511`', '`Reason Identifier` (`TELRI-1..6`)', '128 Bytes', 'Persistent `Error ID (63:0)`, `File ID (71:64)`, `Line (73:72)`, `Valid Flags (74)`, `VU Ext`'],
+            ['DA1 `000–095`', '`DA1 Header & Profile Meta` (`TELDF-1..12`)', '96 Bytes', 'Ver `0003h.0001h`, Timestamp, GUID `BA560A9C…87E64EFA`, `NumProf`, `TPS`, `SLPS`, `FW Rev`'],
+            ['DA1 `096–127`', '`DA1 & DA2 Statistic Buffers` (`TELDF-13..16`)', '4 × 8 B Dwords', 'Start offset & Dword size of Statistic Descriptors in DA1 (`<1ms` typ) and DA2'],
+            ['DA1 `160–431`', '`16 Event FIFO Routing & Offsets` (`TELDF-18+`)', '16B + 16×16B', 'Maps FIFO `1–16` to `00h` None / `01h` DA1 / `02h` DA2 plus per-FIFO Dword Start & Size'],
+            ['`STATI 6Dh–6Fh`', '`Context Statistic Descriptors` (New v2.7 §4.9.12)', '8B Hdr + 2DW + N', 'Encapsulates child stats scoped by `6Dh` NSID, `6Eh` Controller ID, or `6Fh` Ctrl+Queue ID'],
+            ['`Class 01h–0Bh`', '`Core Event FIFO Classes` (§4.9.15.2)', '4B Hdr + N×4B', 'Timestamp, PCIe, NVMe, Reset, Boot, FW Assert, Temp, Media, Wear, Snapshot, Virtual FIFO'],
+            ['`Class 0Ch–0Dh`', '`SMBUS/I2C/I3C` & `MCTP Debug` (New v2.7)', '4B Hdr + Payload', '`0Ch`: Timeout/PEC/Arb/NACK; `0Dh`: Dropped Pkt/Msg, EID/Disc err, Transport `00h–05h` + Hdr']
+          ]
+        },
+        submodules: [
+          { name: '512B Telemetry Header & 128B Reason ID', role: 'Persists Error ID, source File ID, and Line Number across power cycles (TELRI-1..6)', color: '#047857' },
+          { name: 'DA1 Low-Impact TOC & Statistic Engine', role: 'Streams <1ms-impact stats overlaying C0h/02h/09h plus v2.7 Context Descriptors (6Dh–6Fh)', color: '#059669' },
+          { name: '16-Channel Event FIFO Ring Bank (DA1/DA2)', role: 'Logs chronological PCIe, NVMe, Assert, Thermal, Media, SMBUS (0Ch), and MCTP (0Dh) events', color: '#0284C7' },
+          { name: 'Telemetry String Decoder Table (LID C9h)', role: 'Maps VU Statistic/Event IDs to ASCII names (SITS=6Ch; standard IDs exempted via TELSLG-14)', color: '#D97706' },
+          { name: 'Debug Profile Controller (FID C8h / DA3–4)', role: 'Switches between Profile 0 (32 KiB) and Profile 1+ (max debug) plus encrypted DA3/DA4', color: '#7C3AED' }
+        ],
+        connections: [
+          { targetId: 'ocp-02', relation: 'SMART Extended (C0h) Counters Overlaid into DA1' },
+          { targetId: 'ocp-03', relation: 'Latency Monitor Debug Telemetry Format (LID CAh)' },
+          { targetId: 'ocp-07', relation: 'OOB Telemetry Extraction & v2.7 SMBUS/MCTP Debug Events' }
+        ]
+      },
+
+      {
+        id: 'ocp-05',
+        spec: 'ocp',
+        number: 'O05',
+        category: 'commands',
+        acronym: 'FEATURES C0–CB',
+        title: 'OCP DSSD Features (C0h–CBh): Event Injection (C0h), Error Recovery (C1h) & v2.7 PCIe/Idle Controls',
+        subtitle: 'Complete DSSD Set/Get Features registry (C0h–CBh), single-event fault injection with 4 recovery types, Error Recovery C1h workflows, and new CAh/CBh controls.',
+        specSection: 'OCP DSSD Spec v2.7 · §4.8.7, §4.15.2–4.15.24',
+        imagePath: 'assets/images/ocp-05-features-inject.png',
+        accentColor: '#059669',
+        aliases: [
+          'FID C0h', 'Event Injection', 'Error Recovery', 'LID C1h', 'FID C2h',
+          'FID C3h', 'FID C4h', 'FID C5h', 'FID C6h', 'FID C7h', 'FID C8h',
+          'FID C9h', 'FID CAh', 'FID CBh', 'Idle Wake Up', 'Max PCIe',
+          'DSSD Power State', 'Error Reset Action', 'Device Recovery Action', 'EVTREC'
+        ],
+        specs: [
+          { label: 'DSSD Feature Map', value: 'FID C0h–CBh (11 Active)' },
+          { label: 'Event Injection', value: 'FID C0h (34 Events · 4 Types)' },
+          { label: 'Error Recovery Log', value: 'LID C1h (512B · Ver 0003h)' },
+          { label: 'New v2.7 Features', value: 'CAh Idle Wake · CBh Max PCIe' }
+        ],
+        principle: 'OCP DSSD §4.15.2 defines eleven active vendor-specific `Set/Get Features` (`C0h`–`CBh`, `C1h` obsolete) enabling deterministic fleet testing, power/link governance, and recovery automation. `Event Injection (FID C0h)` lets hyperscalers validate host error-handling stacks in production-identical silicon without destructively corrupting NAND: v2.7 restricts injection to one active event at a time (`SERRI-14 NUME=1` to arm, `0` to clear), defines four formal `Recovery Types` (`EVTREC-1` AEN/CFS recovery, `EVTREC-2` auto-clearing single-shot, `EVTREC-3` persistent until `NUME=0`, `EVTREC-4` persistent until event-specific action/reset), and expands the `Event Definition Table` to `34` IDs (`0001h–0022h`, adding Sanitize/PCIe/PEL/5–30 ms Latency Spike/Voltage Drop/Spare/Backup events). Pairing with fault testing, `Error Recovery Log (LID C1h, 512B, Ver 0003h)` coordinates AEN (`DSSD-AEN-1`) and `CSTS.CFS` recovery by publishing `Error Reset Wait Time (ms)`, `Error Reset Action` bitmask (preferred escalation: `Ctrl Reset -> NSSR -> FLR -> Hot Reset -> PERST# -> Power Cycle`), `Device Recovery Action 1/2`, current `Error ID`, and the 4 prior Error IDs. Remaining features govern PLP (`C2h`/`C6h`), PCIe counter reset (`C3h`), IEEE1667 Silo (`C4h`), Latency Monitor (`C5h`), watt-indexed `DSSD Power States` (`C7h`, numbered opposite to NVMe PS), Telemetry Profiles (`C8h`), DSSD AENs (`C9h`), plus two brand-new v2.7 saveable controls: `Idle Wake Up Time (CAh)` and `Max PCIe Interface Config (CBh)`.',
+        example: 'During fleet qualification, a validation harness arms `Set Features (FID=C0h, NUME=1)` with `Event ID = 0004h` (`Logical Firmware Error`, `EVTREC-1`) and `NRTDE = 50`. On the 50th Read completion, the SSD fires a `DSSD Error Reporting AEN (LID=C1h, AET=111b, AEI=01h)` (per `FID C9h Bit 0 = 1b`), the host waits the cached `Error Reset Wait Time` (`500 ms`), executes `NVMe Controller Reset` (`Error Reset Action Bit 0`), reads `LID C1h` (`Error ID` + `Device Recovery Action 1 = Bit 0 No Action`), and pulls `LID 08h` Controller-Initiated Telemetry. Separately, to deploy a Gen6 x4 SSD in a thermally constrained Gen4 x2 bay, the orchestrator persists `FID CBh (CDW11 = 0x0011)` (`x2` lanes, `Gen4`), taking effect cleanly on the next power cycle.',
+        fields: [
+          'Firmware & Validation',
+          'Hyperscale Storage Engineering',
+          'OS Kernel & Driver Internals',
+          'Reliability & RAS Engineering'
+        ],
+        layoutTable: {
+          title: 'OCP DSSD v2.7 Feature Registry (C0h–CBh) & Error Recovery Log (LID C1h)',
+          columns: ['FID / LID', 'Feature / Log Structure', 'Scope & Persistence', 'OCP DSSD v2.7 Control & Bit Semantics'],
+          rows: [
+            ['`FID C0h`', '`Event Injection` (§4.15.3 v2.7)', 'Subsys · Not Saveable', '1 active event (`NUME=0/1`); `0001h–0022h` table (`EVTDEF-2..35`), `EVTREC-1..4`, `NRTDE`'],
+            ['`LID C1h`', '`Error Recovery Log` (§4.8.7 · 512B)', 'Subsys · Ver `0003h`', '`Wait ms (1:0)`, `Reset Action (2)`, `DevRec1/2 (3/29)`, `Error ID (11:4)`, `Prev N-1..4`, GUID `5A1983BA…`'],
+            ['`FID C2h`/`C6h`', '`EOL/PLP Mode` & `Health Interval`', 'Subsys · Saveable', '`C2h CDW11[31:30]`: `01b` ROM / `10b` WTM / `11b` Normal; `C6h [31:16]`: interval min (`000Fh` def)'],
+            ['`FID C3h`/`C4h`', '`Clear PCIe Errs` & `IEEE1667 Silo`', 'Ctrl No / Subsys Save', '`C3h [31]=1b` clears `SMART-14`; `C4h` enables IEEE1667 only in Opal Manufactured-Inactive'],
+            ['`FID C7h`/`C8h`', '`DSSD Power State` & `Telemetry Prof`', 'Subsys · Saveable', '`C7h [6:0]` watt cap (maps to highest NVMe PS `≤ W`); `C8h [7:0]` selects Telemetry Profile `TPS`'],
+            ['`FID C9h`', '`DSSD Async Event Config` (v2.7)', 'Ctrl · Not Saveable', '`CDW11[0]` Error Reporting AEN (`1b` def); v2.7 `CDW11[1]` Media Ready AEN (`0b` def)'],
+            ['`FID CAh`/`CBh`', '`Idle Wake` & `Max PCIe` (New v2.7)', 'Subsys · Saveable', '`CAh [15:0]` max ms 4K read wake (L0); `CBh [8]` Revert, `[7:4]` x1–x8, `[3:0]` Gen3–Gen7']
+          ]
+        },
+        submodules: [
+          { name: 'Single-Event Fault Injection Engine (FID C0h)', role: 'Triggers 34 simulated hardware/FW/media faults across EVTREC-1..4 without physical damage', color: '#059669' },
+          { name: 'Error Recovery Coordinator (LID C1h / AEN / CFS)', role: 'Executes AEN or CFS escalation, Error Reset Action bitmasks, and Device Recovery 1/2', color: '#DC2626' },
+          { name: 'Watt-Indexed DSSD Power Governor (FID C7h)', role: 'Translates 1–127 W DSSD Power States to the highest legal NVMe Power State ≤ W', color: '#D97706' },
+          { name: 'Idle Wake & Max PCIe Link Controller (CAh / CBh)', role: 'Bounds low-power L0 4K read wake latency (ms) and caps Gen3–Gen7 / x1–x8 link width', color: '#0284C7' },
+          { name: 'DSSD Feature & AEN Config Bank (C2h–C9h)', role: 'Persists PLP/IEEE1667/Latency/Telemetry settings and Error/Media-Ready AEN masks', color: '#7C3AED' }
+        ],
+        connections: [
+          { targetId: 'ocp-02', relation: 'SMART Extended Counters Cleared/Updated by C0h–C7h' },
+          { targetId: 'ocp-06', relation: 'PLP Failure Mode (C2h) & Health Check Interval (C6h)' },
+          { targetId: 'nvme-06', relation: 'Base NVMe Controller Reset, NSSR & CSTS.CFS Mechanics' }
+        ]
+      },
+
+      {
+        id: 'ocp-06',
+        spec: 'ocp',
+        number: 'O06',
+        category: 'topologies',
+        acronym: 'PLP / THERM / FDP',
+        title: 'Power Loss Protection (C2h/C6h), Thermal Throttling, Reliability & OCP FDP / DIF / DIX',
+        subtitle: 'Hold-up capacitor PLP telemetry, 77 °C / 85 °C thermal control, UBER/SECDED/AFR guarantees, and OCP Flexible Data Placement with DIX 4K+64 and v2.7 DIF 512+8.',
+        specSection: 'OCP DSSD Spec v2.7 · §6.1–6.3, §7–§9',
+        imagePath: 'assets/images/ocp-06-plp-thermal-fdp.png',
+        accentColor: '#047857',
+        aliases: [
+          'PLP', 'Power Loss Protection', 'Capacitor Health', 'Incomplete Shutdown',
+          'Thermal Throttling', 'WCTEMP', 'CCTEMP', '77C', '85C', 'UBER', 'AFR',
+          'SECDED', 'FDP', 'Flexible Data Placement', 'DIX', 'DIF', '4K+64', '512+8',
+          'ROWTM', 'Write Through Mode', 'Read Only Mode'
+        ],
+        specs: [
+          { label: 'PLP Self-Test', value: 'Power-On + Every 15 min (C6h)' },
+          { label: 'Thermal Thresholds', value: '77 °C WCTEMP · 85 °C Shutdown' },
+          { label: 'Reliability Floor', value: 'UBER <10^-18 · AFR ≤ 0.35%' },
+          { label: 'FDP & PI Profiles', value: '≥8 RUHs · DIX 4K+64 · DIF 512+8' }
+        ],
+        principle: 'Hyperscale datacenters demand zero-loss durability under abrupt power pulls, extreme inlet temperatures, and multi-tenant flash wear. OCP DSSD §7.8 mandates hardware hold-up capacitor `Power Loss Protection (PLP)` protecting 100% of acknowledged data and metadata (`PLP-1`), allowing `NVMe-IO-3` to forbid Volatile Write Cache (`FID 06h`) and guarantee zero `FUA`/`Flush` latency penalty. The SSD measures true capacitor energy margin (`SMART-19`) at power-on and every 15 minutes (`FID C6h`, `PLP-3/6/7`) without degrading I/O; on failure (`INCS-1`), it flags `LID 02h` Critical Warning Bit 4, fires an AEN, flushes volatile state, and enters the `FID C2h` policy (`01b` ROM default, `10b` Write-Through Mode), while a final flash shutdown checksum (`INCS-2..4`) detects incomplete shutdowns (`SMART-15`) and forces ROM (`Bit 3`). Reliability floors enforce `UBER < 10^-18` (`UBER-1`), `2.5M h MTBF / AFR ≤ 0.35%` (`REL-1`), `SECDED` ECC across 100% of DRAM (`E2E-1..7`) with host-LBA tag checking, and `≥ 7 yr` active / `≥ 1 mo` EOL retention (`RETC-1/2`). Section 9 polls `±1 °C` sensors `≥ 1 Hz`, engaging thermal throttling at `WCTEMP = 77 °C (015Eh)` (never entering ROM, exiting `< 75 °C`) and executing data-preserving thermal shutdown at `CCTEMP = 85 °C (0166h)` (`THRMS-1..3`, cleared only by power/`PWRDIS` cycle). Finally, §6 standardizes three `OCP FDP` profiles (`Single RG 1` Initially Isolated, v2.7 `Single RG 2` Persistently Isolated, and `Die Placement` with `NRG = dies`) plus `DIX-1 (4K+64 Type 3)` and new v2.7 `DIF-1 (512+8 Type 2)`.',
+        example: 'During an unexpected rack PDU failure at 35 °C ambient (`6,000 ft` altitude, zero derating per `THERM-1`), the SSD’s hold-up capacitors trigger `PLP Start Count` (`SMART-24`), flush all in-flight DRAM write buffers and FTL journals to NAND, and write the final shutdown checksum (`INCS-2`). On reboot, metadata rebuild finishes in `14 s` (`≤ 120 s` `TTR-12`), `SMART-15` stays `0`, and workloads resume over an `OCP FDP Single RG Config 2` endurance group (`NRG=1`, `8` Persistently Isolated RUHs, `8` namespaces, `4K+64` `DIX-1` Type 3 Guard Check enabled) keeping drive WAF near `1.05x`.',
+        fields: [
+          'Reliability & RAS Engineering',
+          'Thermal & Power Engineering',
+          '3D NAND & Flash Systems',
+          'Hyperscale Storage Engineering'
+        ],
+        layoutTable: {
+          title: 'OCP DSSD v2.7 PLP, Thermal, Reliability & Optional FDP / DIX / DIF Matrix',
+          columns: ['Subsystem / Profile', 'Spec Section & Req ID', 'Threshold / Config', 'OCP DSSD v2.7 Mandatory Behavior'],
+          rows: [
+            ['`PLP Health Check`', '§7.8 · `PLP-1..9`, `FID C6h`', 'Power-On + `15 min` (`000Fh`)', 'Measures true hold-up energy margin (`SMART-19`); zero I/O latency impact; maintains flush margin'],
+            ['`PLP Fail / Inc Shut`', '§7.2.2 · `INCS-1..6`, `FID C2h`', 'ROM (`01b`) / WTM (`10b`)', 'Sets `LID 02h` CW Bit 4/3, sends AEN, writes final flash checksum; rebuild `≤ 120 s` (`TTR-12`)'],
+            ['`Reliability & E2E`', '§7.1/7.3/7.5 · `UBER-1`, `E2E-3`', '`<10^-18` · `AFR ≤ 0.35%`', 'Overlapping protection across all SRAM/DRAM/NAND; mandatory DRAM `SECDED` + LBA tag checks'],
+            ['`Thermal Throttle`', '§9.2–9.4 · `TTHROTTLE-1..14`', '`77 °C` (`015Eh`) / `85 °C` (`0166h`)', 'Poll `≥1 Hz` (`±1 °C`); exit `<75 °C`; no ROM while throttling; `85 °C` shutdown needs power/`PWRDIS`'],
+            ['`FDP Single RG 1/2`', '§6.1.2–6.1.3 · `FDPSRG`/`RG2`', '`NRG=1` · `≥8 RUHs` · `≥8 NS`', '`VWC=0b`, `DIX-1`; Config 1 `Initially Isolated`, v2.7 Config 2 `Persistently Isolated` RUHs'],
+            ['`FDP Die Placement`', '§6.1.4 · `FDPDP-1..2`', '`NRG = Flash Dies`', 'Exposes `NRG × 8` concurrent Placement Identifiers targeting physical NAND dies directly'],
+            ['`DIX-1` & `DIF-1` (v2.7)', '§6.2–6.3 · `DIX-1` / `DIF-1`', '`4K+64` (T3) / `512+8` (T2)', '`DIX`: `MSET=0b`, Guard=1; v2.7 `DIF`: `MSET=1b`, Guard/App/Ref selectable, `LBAFEE=0b`']
+          ]
+        },
+        submodules: [
+          { name: 'Hold-Up Capacitor Bank & Margin Tester', role: 'Protects 100% of acknowledged data/metadata and runs 15-min non-intrusive health checks', color: '#047857' },
+          { name: 'End-to-End SECDED & LBA Integrity Pipeline', role: 'Enforces SECDED on 100% of DRAM/SRAM plus host-LBA tags for zero silent corruption', color: '#059669' },
+          { name: '77 °C / 85 °C Composite Thermal Governor', role: 'Aggregates ±1 °C SOC/DRAM/NAND/PMIC sensors for 77 °C throttling and 85 °C shutdown', color: '#DC2626' },
+          { name: 'OCP FDP Reclaim Group & Die Placer', role: 'Implements Single RG Config 1/2 (≥8 RUHs) or NRG=Dies Die Placement with VWC=0b', color: '#D97706' },
+          { name: 'DIX (4K+64) & v2.7 DIF (512+8) PI Engine', role: 'Generates and checks Type 3 separate-metadata (DIX) and Type 2 interleaved (DIF) PI', color: '#0284C7' }
+        ],
+        connections: [
+          { targetId: 'ocp-05', relation: 'PLP Failure Mode (C2h) & Health Interval (C6h) Features' },
+          { targetId: 'nvme-07', relation: 'Base NVMe Flexible Data Placement (DTYPE 02h / RUHs)' },
+          { targetId: 'hbf-08', relation: 'Contrast: SSD 77 °C/85 °C vs HBF LTT/STT/CATTRIP' }
+        ]
+      },
+
+      {
+        id: 'ocp-07',
+        spec: 'ocp',
+        number: 'O07',
+        category: 'topologies',
+        acronym: 'OOB NVMe-MI / VPD',
+        title: 'Out-of-Band Management: NVMe-MI (SMBus / I2C / I3C + MCTP), Basic Mgmt (App A) & VPD',
+        subtitle: 'BMC out-of-band telemetry over SMBus/I2C, MIPI I3C 12.5 MHz, and PCIe VDM, extended Appendix A registers, IPMI FRU VPD, v2.7 DSSD AENs, and nvme-cli.',
+        specSection: 'OCP DSSD Spec v2.7 · §4.4.4, §11.1–11.4, §18',
+        imagePath: 'assets/images/ocp-07-nvmemi-vpd.png',
+        accentColor: '#059669',
+        aliases: [
+          'NVMe-MI', 'OOB', 'Out-of-Band', 'MCTP', 'SMBus', 'I2C', 'I3C', 'MIPI I3C',
+          'PCIe VDM', 'Basic Management', 'Appendix A', 'VPD', 'IPMI FRU', 'BMC',
+          'DSSD AEN', 'Media Ready AEN', 'Lockdown', 'nvme-cli', 'TP6034a', 'TP6035a'
+        ],
+        specs: [
+          { label: 'NVMe-MI Baseline', value: 'NVMe-MI Rev 2.0+ (MCTP)' },
+          { label: '2-Wire / VDM Bus', value: 'SMBus 400k · I3C 12.5M · VDM' },
+          { label: 'PCIe VDM Speed', value: '≥ 50 MiB/s Sustained (1 MiB+)' },
+          { label: 'VPD / CLI Tool', value: '≥ 512B IPMI FRU · nvme-cli ≥2.10' }
+        ],
+        principle: 'Datacenter BMCs must monitor, update, and recover SSDs even when the host CPU has crashed or the PCIe link is down. OCP DSSD §11 mandates three complementary out-of-band planes plus in-band tunneling (`NVMe-AD-6`). First, `NVMe Basic Management Command (Appendix A)` (§11.1–11.2, when required by `DP-CFG-4`) pairs NVMe-MI 2.0 status/temp/PDLU bytes (`00h–31`) with big-endian PEC-protected OCP registers: OCP GUID (`Cmd 32`), thermal/power state (`Cmd 50`), host-writable `Firmware Update Lock` (`Cmd 90 Byte 91`), FW/SVN/Model (`Cmd 96`), `Error Recovery` fields (`Cmd 154` + 32B context `Cmd 167`), and `Secure Boot Failure Reporting` (`Cmd 242 Byte 243/244`). Second, full `NVMe-MI 2.0+` (§11.3, `NVMe-MI-1..32`) runs over `MCTP/SMBus` (`100/400 kHz`, up to 250B MTU), `MCTP/PCIe VDM` (`≥ 50 MiB/s` sustained for `≥ 1 MiB` FW/telemetry transfers), and v2.7 `MIPI I3C Basic v1.1.1` (`12.5 MHz` SDR & HDR-DDR, `NVMe-MI-27/30..32`) with autonomous hung-clock recovery (`SMBus 3.3.1` reset & I3C-to-SMBus fallback), multi-endpoint MCTP bridging (`TP6034a`), SPDM Secured Messages (`NVMe-MI-22`), 11 OOB Async Events (`TP6035a`), OOB `Lockdown` of in-band Admin/Features (`NVMe-MI-14`), and zero user-data or PCIe Mem/IO access (`NVMe-MI-15/16`). Third, §11.4 mandates a `≥ 512B` SMBus `IPMI FRU VPD` (`MultiRecords 0Bh/0Ch/0Dh`), complemented in-band by v2.7 §4.4.4 `DSSD AENs` (`Error Reporting C1h` & `Media Ready 00h`) and mandatory `nvme-cli >= 2.10` OCP plug-in compliance (§18).',
+        example: 'Before OS boot finishes on a liquid-cooled E1.S server sled, the rack BMC discovers two Management Endpoints on the I3C port via `TP6034a` MCTP bridging (`NVMe-MI-29`), reads the `IPMI FRU VPD` (`MultiRecord 0Dh Upstream Connector`) to budget rack power from `PCM-1` MAP (`FRU-6`), establishes an `SPDM Secured Message` session (`NVMe-MI-22`), and issues an OOB `Lockdown` command over `MCTP/PCIe VDM` blocking untrusted in-band firmware updates (`NVMe-MI-14`). If the drive hits a thermal or fatal error later, it emits an OOB `TP6035a` Async Event (`01h CFS` or `06h Composite Temp`) while pulling a 4 MiB `LID 08h` Controller-Initiated Telemetry dump over VDM at `65 MiB/s` (`> 50 MiB/s` `NVMe-MI-20`).',
+        fields: [
+          'BMC & Platform Management',
+          'Hyperscale Storage Engineering',
+          'Storage Protocol Engineering',
+          'System Firmware & Linux Tooling'
+        ],
+        layoutTable: {
+          title: 'OCP DSSD v2.7 OOB Management Planes, Appendix A Map & VPD / AEN Contracts',
+          columns: ['Interface / Cmd', 'Spec Section & Req ID', 'Transport / Offset', 'OCP DSSD v2.7 Verified Management Semantics'],
+          rows: [
+            ['`Basic Mgmt App A`', '§11.1–11.2 · `SMBUS-1..11`', 'SMBus Read/Write + PEC', '`00h–07h` Status/Temp/PDLU; `32` GUID; `50` Pwr; `91` FW Lock; `154` Error ID; `243–244` SecBoot'],
+            ['`MCTP / SMBus-I2C`', '§11.3 · `NVMe-MI-2/17/18/24`', '`100/400 kHz` · `250B` MTU', 'Active even when PCIe down / aux absent; mandatory hung-clock `tTIMEOUT,MIN` HW reset'],
+            ['`MCTP / MIPI I3C`', '§11.3 · `NVMe-MI-27/29..32`', '`12.5 MHz` SDR + HDR-DDR', 'v2.7 I3C Basic 1.1.1; multi-ME bridging (`TP6034a`); auto fallback to SMBus on hung clock'],
+            ['`MCTP / PCIe VDM`', '§11.3 · `NVMe-MI-3/19/20`', 'Up to PCIe MPS · `≥50 MiB/s`', 'High-speed OOB tunnel for FW download, Telemetry (`07h/08h`), Lockdown, TCG, and SPDM'],
+            ['`OOB Security & AEN`', '§11.3 · `NVMe-MI-14..16/22/23`', 'SPDM + `TP6035a` (`01h–0Ch`)', 'OOB `Lockdown` of in-band Admin/Features; forbids user-data & PCIe Mem/IO; 11 OOB AENs'],
+            ['`IPMI FRU VPD`', '§11.4 · `FRU-1..6`', 'SMBus EEPROM `≥ 512 B`', 'MultiRecords `0Bh` NVMe (`20h` B), `0Ch` PCIe (`8h` B), `0Dh` Topology (`2h`/`7h`/`8h`)'],
+            ['`DSSD AENs & CLI`', '§4.4.4 & §18 · `DSSD-AEN-1/2`', '`AET=111b` · `nvme-cli ≥2.10`', 'v2.7 `LID C1h` Error AEN (Notice) & `LID 00h` Media Ready AEN (One-Shot); OCP `nvme-cli` plugin']
+          ]
+        },
+        submodules: [
+          { name: 'Appendix A Basic Mgmt & PEC Engine', role: 'Serves legacy SMBus Byte/Block Read/Write status, FW Lock (91), Error ID (154), and Boot Fail (243)', color: '#059669' },
+          { name: 'MCTP Transport Router (SMBus / I3C / VDM)', role: 'Bridges 400 kHz SMBus, 12.5 MHz I3C SDR/HDR-DDR, and ≥50 MiB/s PCIe VDM with hung-bus recovery', color: '#0284C7' },
+          { name: 'NVMe-MI 2.0 Command & OOB Lockdown Core', role: 'Processes OOB Admin/Log/Feature commands, enforces Lockdown, and blocks user-data reads', color: '#047857' },
+          { name: 'IPMI FRU VPD EEPROM Subsystem', role: 'Exposes ≥512B SMBus FRU with NVMe (0Bh), PCIe (0Ch), and Topology (0Dh) MultiRecords', color: '#D97706' },
+          { name: 'DSSD & TP6035a Async Event + CLI Bridge', role: 'Dispatches v2.7 Error/Media-Ready AENs, 11 OOB AENs, and nvme-cli >= 2.10 OCP schemas', color: '#7C3AED' }
+        ],
+        connections: [
+          { targetId: 'ocp-08', relation: 'SPDM Secured Messages Over MCTP (SMBus / I3C / VDM)' },
+          { targetId: 'ocp-04', relation: 'OOB Telemetry Pulls & v2.7 SMBUS/MCTP Debug FIFOs' },
+          { targetId: 'nvme-06', relation: 'In-Band Admin Tunneling (NVMe-MI Send/Receive)' }
+        ]
+      },
+
+      {
+        id: 'ocp-08',
+        spec: 'ocp',
+        number: 'O08',
+        category: 'topologies',
+        acronym: 'SPDM / BOOT / TCG',
+        title: 'Zero-Trust Security: Hardware RoT, Secure Boot, DMTF SPDM Attestation & TCG Opal 2.02 (C7h)',
+        subtitle: 'Dual Classical+PQC Secure Boot, DICE Hardware RoT, SPDM 1.4 attestation with CoRIM manifests, AES-256-GCM/XTS encryption, TCG Opal 2.02, and expanded C7h log.',
+        specSection: 'OCP DSSD Spec v2.7 · §4.8.2–4.8.3, §4.8.14, §12.1–12.5',
+        imagePath: 'assets/images/ocp-08-security-spdm.png',
+        accentColor: '#047857',
+        aliases: [
+          'Zero-Trust', 'Hardware RoT', 'Secure Boot', 'DICE', 'PQC', 'CNSA 2.0',
+          'ML-DSA-87', 'SPDM', 'SPDM 1.4', 'CMA-SPDM', 'DOE', 'CoRIM', 'CoSWID',
+          'AES-256-GCM', 'XTS-AES-256', 'FIPS 140-3', 'Sanitize', 'TCG Opal 2.02',
+          'PSID', 'LID C7h', 'TCG Activity Events', 'OCP SAFE', 'SVN'
+        ],
+        specs: [
+          { label: 'FW Signing & RoT', value: 'Classical + PQC (CNSA 2.0)' },
+          { label: 'SPDM Attestation', value: 'SPDM 1.4 · 2 Banks · ≤ 2s Ready' },
+          { label: 'Data Encryption', value: 'AES-256-GCM / XTS · FIPS 140-3' },
+          { label: 'TCG SSC & Log', value: 'Opal 2.02 · LID C7h (Ver 0003h)' }
+        ],
+        principle: 'OCP DSSD v2.7 builds an end-to-end Zero-Trust security stack anchored in immutable silicon (`§12`). `Secure Boot` (`§12.2`, `SEC-1/3/9`, `SBT-1..6`) binds a `TCG DICE` Hardware Root of Trust to dual `Classical (FIPS 186-5)` plus `Post-Quantum Cryptography (CNSA 2.0)` firmware signature verification on every boot and `Firmware Commit`, backed by monotonic `SVN` anti-rollback (`SMART-22`), `≥ 4` key revocations (`≥ 5` keys), factory-disabled debug ports (`SEC-18`), HSM Level 3 signing (`SEC-16`), and `OCP SAFE` firmware audits (`SEC-15`). Before trusting the drive, the platform attests identity and running code via `DMTF SPDM 1.4+` + `CMA-SPDM` (`§12.3`, `SPDM-1..21`) across `MCTP/SMBus`, `MCTP/PCIe VDM`, `PCIe DOE 1.1`, and new v2.7 `MCTP/I3C` (`SPDM-21`) within `≤ 2 s` of main power (`SPDM-11`): v2.7 `SPDM-20` mandates `≥ 2` certificate banks (Classical RSA/ECDSA + CNSA 2.0 `ML-DSA-87`), non-self-signed `DeviceCert`/`AliasCert` leaf SAN OIDs (`CERT-1..6`), and live signed measurements (`SFM-1..9`) verified against COSE-signed IETF `CoRIM` manifests. User data is protected in hardware by `AES-256-GCM` (preferred) or `XTS-AES-256` (`FIPS 140-3 Level 2` capable, v2.7 `SEC-52/53` FIPS compliance descriptor) with `Sanitize` (`Block`/`Overwrite`/`Crypto Erase` + Media Verification returning zeroes, `NVMe-AD-7/8/26`). Self-encrypting drives implement `TCG Opal 2.02 (0203h)` (`≥ 4` Admins, `≥ 8` Users/Locking Ranges, `≥ 10 MiB` DataStore, `Single User Mode`, `Shadow MBR` disabled by default, unreadable `K_AES_256`, 160-bit-entropy 32-char `PSID`), log `≥ 100` `TCG Activity Events (Type DEh)` in `LID 0Dh`, and expose the v2.7 expanded 512B `TCG Configuration Log (LID C7h, Ver 0003h)`.',
+        example: 'At power-on, the SSD’s immutable ROM verifies both the ECDSA and `ML-DSA-87` signatures and `SVN ≥ 4` of the active firmware slot (`SEC-1/3`) and derives its DICE `AliasCert` (`CERT-4/5`). Within `1.1 s` (`≤ 2 s` `SPDM-11`), the host root-of-trust queries `SPDM 1.4` over `PCIe DOE` (`SPDM-5`), validates the CNSA 2.0 certificate chain in SPDM Bank 1 (`SPDM-20`), fetches signed `MEASUREMENTS (60h)` for mutable FW (`01h`) and Measurement Manifest (`04h`), and verifies hashes against the vendor’s COSE-signed `CoRIM` (`SFM-4/7`). Once attested, host tooling activates `TCG Opal 2.02` across 8 namespaces, audits `LID C7h` (`Ver 0003h`, `TCGL-23` Extended NS Locking Objects, `TCGL-19` TCG Error Count = 0), and inspects `LID 0Dh` (`Event Type DEh`) to confirm every `Activate`/`Assign`/`GenKey` call.',
+        fields: [
+          'Hardware Security & Cryptography',
+          'Firmware & Validation',
+          'Hyperscale Storage Engineering',
+          'Compliance & Attestation Engineering'
+        ],
+        layoutTable: {
+          title: 'OCP DSSD v2.7 Zero-Trust Security, SPDM 1.4 & TCG Opal 2.02 / LID C7h Architecture',
+          columns: ['Security Layer', 'Spec Section & Req ID', 'Standard / Identifier', 'OCP DSSD v2.7 Verified Enforcement Rules'],
+          rows: [
+            ['`Hardware RoT & Boot`', '§12.1–12.2 · `SEC-1/3/9`, `SBT-1..6`', '`DICE` · `FIPS 186-5` + `CNSA 2.0`', 'Dual Classical+PQC FW verify on boot/commit; `SVN` anti-rollback; `≥4` revocations; `OCP SAFE`'],
+            ['`SPDM 1.4 Transports`', '§12.3 · `SPDM-1..5/11/21`', 'SMBus · VDM · `DOE 1.1` · `I3C` (v2.7)', 'Ready `≤2 s`; `≥4 KiB` transfer; `CMA-SPDM`; `Secured Messages` (`SPDM-7/8`); `Busy`/`Resynch`'],
+            ['`SPDM Certs & CoRIM`', '§12.3.1–12.3.2 · `SPDM-20`, `SFM-1..9`', '≥2 Banks (`ML-DSA-87`) + `CoRIM`', 'No self-signed certs; Slot 0 `DeviceCert`/`AliasCert` w/ DMTF SAN OIDs; live COSE `CoRIM` hashes'],
+            ['`Crypto & Sanitize`', '§12.1/4.4 · `SEC-2/7/52`, `NVMe-AD-7/8`', '`AES-256-GCM`/`XTS` · `FIPS 140-3`', 'HW encryption; v2.7 FIPS descriptor (`00h/0002h`); `Sanitize` Block/Overwrite/Crypto + Media Verify'],
+            ['`TCG Opal 2.02 SSC`', '§12.5 · `TCG-FEATURE-1..9`, `LOCKING`', 'Opal `2.02 (0203h)` · `K_AES_256`', 'Single User Mode, NS Locking, `≥4` Admins, `≥8` Ranges/Users, `≥10 MiB` DataStore, Shadow MBR off'],
+            ['`TCG PSID & PEL DEh`', '§12.5.8 & §4.8.2 · `TCG-PSID`, `TCGHST`', '32 ASCII (`≥160b`) · `LID 0Dh DEh`', 'Non-ambiguous PSID never reconstructable by FW; `≥100` deduped `TCG Activity Events` in PEL'],
+            ['`TCG Config Log C7h`', '§4.8.14 · `TCGL-1..23` (v2.7 Expanded)', '512B · Ver `0003h` · GUID `54E02A9D…`', 'State flags (`0`), Activation/Revert counts, expanded 2B object counts, 4B Try/Reset/Err, `TCGL-23`']
+          ]
+        },
+        submodules: [
+          { name: 'DICE Hardware RoT & Dual PQC Secure Boot', role: 'Verifies Classical + CNSA 2.0 FW signatures, SVN anti-rollback, and ≥5 key slots in ROM', color: '#047857' },
+          { name: 'SPDM 1.4 Attestation & Dual-Bank Cert Engine', role: 'Serves Classical + ML-DSA-87 cert chains and live CoRIM measurements over SMBus/VDM/DOE/I3C', color: '#059669' },
+          { name: 'FIPS 140-3 AES-256-GCM / XTS & Sanitize Core', role: 'Executes line-rate HW encryption, Crypto/Block/Overwrite Sanitize, and Media Verification', color: '#0284C7' },
+          { name: 'TCG Opal 2.02 TPer & Locking SP Engine', role: 'Manages ≥8 Namespace Locking Ranges, Single User Mode, unreadable K_AES_256, and PSID', color: '#7C3AED' },
+          { name: 'TCG Config Log (C7h) & PEL DEh Auditor', role: 'Tracks expanded v2.7 C7h state/error counters and ≥100 persistent TCG Activity Events', color: '#D97706' }
+        ],
+        connections: [
+          { targetId: 'ocp-07', relation: 'MCTP/SMBus/I3C/VDM Transports & Secure Boot SMBus Byte 243' },
+          { targetId: 'ocp-02', relation: 'SMART Extended SVN (151:144) & DCLP-13 FIPS Status (C4h)' },
+          { targetId: 'nvme-08', relation: 'Related: Base NVMe 2.4 Key Per I/O (KPIO) & Cloud Isolation' }
         ]
       }
     ]

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SpecLab — Industry Specification 3D Explorer (NVMe 2.4 &amp; OCP HBF v0.7.0)</title>
-  <meta name="description" content="Interactive 3D cutaway explorer and engineering datasheet for industry storage and memory specifications: NVM Express Base Specification Rev 2.4 and OCP High Bandwidth Flash (HBF) v0.7.0.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%230F172A'/%3E%3Cpath d='M16 6.5L25 11.4L16 16.3L7 11.4Z' fill='%23DC2626'/%3E%3Cpath d='M7 15.8L16 20.7L25 15.8V19.2L16 24.1L7 19.2Z' fill='%23D97706'/%3E%3Crect x='6.5' y='24.8' width='19' height='1.6' rx='0.8' fill='%2394A3B8' opacity='0.8'/%3E%3C/svg%3E">
+  <title>SpecLab — Industry Specification 3D Explorer (NVMe 2.4, OCP HBF v0.7.0 &amp; OCP DSSD v2.7)</title>
+  <meta name="description" content="Interactive 3D cutaway explorer and engineering datasheet for industry storage and memory specifications: NVM Express Base Specification Rev 2.4, OCP High Bandwidth Flash (HBF) v0.7.0, and OCP Datacenter NVMe SSD v2.7.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%230F172A'/%3E%3Cpath d='M16 5.4L25.2 10L16 14.6L6.8 10Z' fill='%23DC2626'/%3E%3Cpath d='M6.8 13.8L16 18.4L25.2 13.8V16.8L16 21.4L6.8 16.8Z' fill='%23D97706'/%3E%3Cpath d='M6.8 19.8L16 24.4L25.2 19.8V22.8L16 27.4L6.8 22.8Z' fill='%23059669'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -41,10 +41,10 @@
           <span class="brand-mark" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="2" y="2" width="28" height="28" rx="6" fill="#0F172A"/>
-              <path d="M16 6.2L25.2 11.2L16 16.2L6.8 11.2L16 6.2Z" fill="#DC2626"/>
-              <path d="M16 7.8L22.4 11.2L16 14.6L9.6 11.2L16 7.8Z" fill="#FCA5A5" opacity="0.35"/>
-              <path d="M6.8 15.6L16 20.6L25.2 15.6V19.1L16 24.1L6.8 19.1V15.6Z" fill="#D97706"/>
-              <path d="M6.8 22.1L16 27.1L25.2 22.1" stroke="#94A3B8" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 5.4L25.2 10L16 14.6L6.8 10L16 5.4Z" fill="#DC2626"/>
+              <path d="M16 6.9L22.2 10L16 13.1L9.8 10L16 6.9Z" fill="#FCA5A5" opacity="0.35"/>
+              <path d="M6.8 13.8L16 18.4L25.2 13.8V16.8L16 21.4L6.8 16.8V13.8Z" fill="#D97706"/>
+              <path d="M6.8 19.8L16 24.4L25.2 19.8V22.8L16 27.4L6.8 22.8V19.8Z" fill="#059669"/>
             </svg>
           </span>
           <span class="brand-text">
@@ -54,16 +54,21 @@
         </a>
       </div>
 
-      <!-- Center: Unmistakable Hardware-Tab Spec Track Switcher -->
+      <!-- Center: Unmistakable 3-Track Hardware Specification Switcher -->
       <nav class="spec-track-switcher" id="spec-track-switcher" role="tablist" aria-label="Industry specification track">
-        <button type="button" class="spec-tab is-active" role="tab" aria-selected="true" data-spec-id="nvme" style="--tab-accent:#DC2626;--tab-soft:#FEF2F2;">
+        <button type="button" class="spec-tab is-active" role="tab" aria-selected="true" data-spec-id="nvme" style="--tab-accent:#DC2626;--tab-soft:#FEF2F2;--tab-ring:rgba(220,38,38,0.22);">
           <span class="spec-tab-dot" aria-hidden="true"></span>
-          <span class="spec-tab-label">NVMe Base Spec &middot; Rev 2.4</span>
+          <span class="spec-tab-label">NVMe Base &middot; Rev 2.4</span>
           <span class="spec-tab-count">8 plates</span>
         </button>
-        <button type="button" class="spec-tab" role="tab" aria-selected="false" data-spec-id="hbf" style="--tab-accent:#D97706;--tab-soft:#FFFBEB;">
+        <button type="button" class="spec-tab" role="tab" aria-selected="false" data-spec-id="hbf" style="--tab-accent:#D97706;--tab-soft:#FFFBEB;--tab-ring:rgba(217,119,6,0.24);">
           <span class="spec-tab-dot" aria-hidden="true"></span>
           <span class="spec-tab-label">OCP HBF &middot; v0.7.0</span>
+          <span class="spec-tab-count">8 plates</span>
+        </button>
+        <button type="button" class="spec-tab" role="tab" aria-selected="false" data-spec-id="ocp" style="--tab-accent:#059669;--tab-soft:#ECFDF5;--tab-ring:rgba(5,150,105,0.22);">
+          <span class="spec-tab-dot" aria-hidden="true"></span>
+          <span class="spec-tab-label">OCP DSSD &middot; v2.7</span>
           <span class="spec-tab-count">8 plates</span>
         </button>
       </nav>
@@ -127,6 +132,15 @@
             <span>OCP HBF v0.7.0 Spec</span>
             <span class="cta-arrow" aria-hidden="true">&#8599;</span>
           </a>
+          <a class="essd-3d-cta" id="ocp-system-cta" href="https://guymdls.github.io/ssd-3d/system.html" target="_blank" rel="noopener noreferrer" hidden>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="2.6" width="12" height="10.8" rx="1.6" stroke="currentColor" stroke-width="1.4"/>
+              <rect x="4.5" y="5" width="3.3" height="3.3" rx="0.6" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M9.7 5.7H11.8M9.7 8H11.8M4.5 10.8H11.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <span>Open 3D Host &harr; eSSD &amp; NVMe-MI Lab</span>
+            <span class="cta-arrow" aria-hidden="true">&#8599;</span>
+          </a>
         </div>
       </div>
 
@@ -146,7 +160,7 @@
               type="search"
               id="spec-search-input"
               class="search-input"
-              placeholder="Search opcodes, SQE, FDP, UCIe, 0x14C, REDCAP..."
+              placeholder="Search opcodes, SQE, FDP, UCIe, 0x14C, C0h, SPDM, NVMe-MI..."
               autocomplete="off"
               spellcheck="false"
               aria-label="Search specification plates, opcodes, registers, fields, and traces"
@@ -172,17 +186,17 @@
       <div class="empty-state data-pending-state" id="data-missing-state" hidden>
         <div class="empty-state-code">SPECIFICATION DATA PENDING</div>
         <h2>Waiting for <code>js/spec-data.js</code> catalog</h2>
-        <p>SpecLab renders automatically as soon as <code>window.SPEC_DATA</code> is populated with the NVMe 2.4 and OCP HBF v0.7.0 plate definitions.</p>
+        <p>SpecLab renders automatically as soon as <code>window.SPEC_DATA</code> is populated with the NVMe 2.4, OCP HBF v0.7.0, and OCP DSSD v2.7 plate definitions.</p>
       </div>
 
-      <!-- Empty Filter State (with Smart Cross-Spec Match Hint) -->
+      <!-- Empty Filter State (with Smart Cross-Spec Match Hints) -->
       <div class="empty-state" id="empty-state" hidden>
         <div class="empty-state-code" id="empty-state-code">0 MATCHING PLATES</div>
         <h2 id="empty-state-title">No plates match your current filters in this specification</h2>
         <p id="empty-state-desc">Try searching another register, opcode, protocol term, or clear active category and text filters.</p>
         <div class="empty-state-actions">
           <button type="button" class="tech-btn is-accent" id="empty-reset-btn">Reset Active Filters</button>
-          <button type="button" class="tech-btn" id="empty-cross-spec-btn" hidden></button>
+          <div class="empty-cross-spec-list" id="empty-cross-spec-list" hidden></div>
         </div>
       </div>
 
@@ -400,10 +414,10 @@
       <div class="modal-header">
         <div class="modal-title-group">
           <div class="plate-badges-row">
-            <span class="spec-badge" style="--badge-bg:#0F172A;--badge-fg:#FFFFFF;">DUAL-TRACK REFERENCE</span>
+            <span class="spec-badge" style="--badge-bg:#0F172A;--badge-fg:#FFFFFF;">THREE-TRACK REFERENCE</span>
           </div>
-          <h2 class="modal-title" id="compare-modal-title">Specification Tracks Overview</h2>
-          <p class="modal-subtitle">Compare NVM Express Base Specification Rev 2.4 and OCP High Bandwidth Flash (HBF) v0.7.0 side-by-side, or jump directly to either track.</p>
+          <h2 class="modal-title" id="compare-modal-title">Specification Tracks Comparison</h2>
+          <p class="modal-subtitle">Compare NVM Express Base Specification Rev 2.4, OCP High Bandwidth Flash (HBF) v0.7.0, and OCP Datacenter NVMe SSD v2.7 side-by-side, or jump directly to any track.</p>
         </div>
         <button type="button" class="modal-close-btn" id="compare-close-btn" aria-label="Close comparison dialog" title="Close (Esc)">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -430,12 +444,10 @@
       </div>
 
       <div class="footer-center">
-        <button type="button" class="footer-switch-btn" id="footer-switch-spec-btn">
-          <span class="footer-switch-dot" id="footer-switch-dot" aria-hidden="true"></span>
-          <span id="footer-switch-label">Switch to OCP HBF &middot; v0.7.0</span>
-          <span aria-hidden="true">&rarr;</span>
-        </button>
-        <button type="button" class="footer-compare-btn" id="open-compare-btn">Compare Specs</button>
+        <div class="footer-switch-group" id="footer-switch-group">
+          <!-- Populated dynamically with quick-switch pills for inactive tracks -->
+        </div>
+        <button type="button" class="footer-compare-btn" id="open-compare-btn">Compare All 3 Specs</button>
       </div>
 
       <div class="footer-right">
@@ -454,6 +466,7 @@
   <script src="js/spec-data.js"></script>
   <script src="js/labels/labels-nvme.js"></script>
   <script src="js/labels/labels-hbf.js"></script>
+  <script src="js/labels/labels-ocp.js"></script>
   <script src="js/annotations.js"></script>
   <script src="js/app.js"></script>
 </body>
