@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SILICONSPEC — Industry Specification 3D Explorer
+   SPECLAB — Industry Specification 3D Explorer
    Swiss Technical Drafting Monograph · Alabaster & Ink Design System
    Tracks: NVMe Base Spec Rev 2.4 (Crimson) & OCP HBF v0.7.0 (Amber)
    ========================================================================== */
@@ -1185,7 +1185,7 @@ code {
   background: var(--spec-soft-bg);
 }
 
-/* 16:9 3D Isometric Cutaway Host */
+/* 16:9 3D Cutaway Host */
 .stage-visual-body {
   position: relative;
   background: #FFFFFF;
@@ -2522,7 +2522,7 @@ code {
   }
 
   .brand-subtitle,
-  .suite-breadcrumb .suite-link:nth-child(3),
+  .suite-breadcrumb .suite-link:not(:first-child),
   .suite-dot,
   .header-sep {
     display: none;

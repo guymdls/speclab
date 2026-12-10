@@ -1,5 +1,5 @@
 /* =====================================================================
-   SiliconSpec — Industry Specification 3D Explorer Dataset
+   SpecLab — Industry Specification 3D Explorer Dataset
    Classic browser script (no ES module exports; file:// & HTTPS safe).
    Attaches window.SPEC_DATA covering:
      - NVM Express Base Specification Revision 2.4 (July 31, 2026) — 8 Plates
@@ -10,7 +10,7 @@
 
   window.SPEC_DATA = {
     meta: {
-      brand: 'SiliconSpec',
+      brand: 'SpecLab',
       tagline: 'Interactive 3D Industry Specification Explorer — NVMe 2.4 & OCP HBF v0.7.0',
       edition: '2026 Specification Reference · 16 3D Plates'
     },

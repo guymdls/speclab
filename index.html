@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SiliconSpec — Industry Specification 3D Explorer (NVMe 2.4 &amp; OCP HBF v0.7.0)</title>
+  <title>SpecLab — Industry Specification 3D Explorer (NVMe 2.4 &amp; OCP HBF v0.7.0)</title>
   <meta name="description" content="Interactive 3D cutaway explorer and engineering datasheet for industry storage and memory specifications: NVM Express Base Specification Rev 2.4 and OCP High Bandwidth Flash (HBF) v0.7.0.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%230F172A'/%3E%3Cpath d='M16 6.5L25 11.4L16 16.3L7 11.4Z' fill='%23DC2626'/%3E%3Cpath d='M7 15.8L16 20.7L25 15.8V19.2L16 24.1L7 19.2Z' fill='%23D97706'/%3E%3Crect x='6.5' y='24.8' width='19' height='1.6' rx='0.8' fill='%2394A3B8' opacity='0.8'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-spec="nvme">
-  <a class="skip-link" href="#main-workspace">Skip to SiliconSpec workspace</a>
+  <a class="skip-link" href="#main-workspace">Skip to SpecLab workspace</a>
 
   <!-- =========================================================
        STICKY TOP HEADER — SUITE NAV, SPEC TRACK SWITCHER & MODE
@@ -26,14 +26,18 @@
             <span>Guy Medalsi</span>
           </a>
           <span class="suite-dot" aria-hidden="true">&middot;</span>
-          <a class="suite-link" href="https://guymdls.github.io/siliconstack/" title="Open SiliconStack Systems Explorer">
-            <span>SiliconStack</span>
+          <a class="suite-link" href="https://guymdls.github.io/archstack/" title="Open ArchStack Systems Explorer">
+            <span>ArchStack</span>
+          </a>
+          <span class="suite-dot" aria-hidden="true">&middot;</span>
+          <a class="suite-link" href="https://guymdls.github.io/aistack/" title="Open AIStack AI Systems Explorer">
+            <span>AIStack</span>
           </a>
         </nav>
 
         <span class="header-sep" aria-hidden="true"></span>
 
-        <a class="brand" id="brand-home-link" href="#main-workspace" aria-label="SiliconSpec Home">
+        <a class="brand" id="brand-home-link" href="#main-workspace" aria-label="SpecLab Home">
           <span class="brand-mark" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="2" y="2" width="28" height="28" rx="6" fill="#0F172A"/>
@@ -44,7 +48,7 @@
             </svg>
           </span>
           <span class="brand-text">
-            <span class="brand-title" id="brand-title">SiliconSpec</span>
+            <span class="brand-title" id="brand-title">SpecLab</span>
             <span class="brand-subtitle" id="brand-subtitle">Industry Specification 3D Explorer</span>
           </span>
         </a>
@@ -168,7 +172,7 @@
       <div class="empty-state data-pending-state" id="data-missing-state" hidden>
         <div class="empty-state-code">SPECIFICATION DATA PENDING</div>
         <h2>Waiting for <code>js/spec-data.js</code> catalog</h2>
-        <p>SiliconSpec renders automatically as soon as <code>window.SPEC_DATA</code> is populated with the NVMe 2.4 and OCP HBF v0.7.0 plate definitions.</p>
+        <p>SpecLab renders automatically as soon as <code>window.SPEC_DATA</code> is populated with the NVMe 2.4 and OCP HBF v0.7.0 plate definitions.</p>
       </div>
 
       <!-- Empty Filter State (with Smart Cross-Spec Match Hint) -->
@@ -203,7 +207,7 @@
           </button>
         </div>
 
-        <!-- Focused 3D Isometric Model Stage -->
+        <!-- Focused 3D Cutaway Model Stage -->
         <article class="plate-stage" id="active-plate-stage" aria-live="polite">
           <!-- Stage Header -->
           <header class="plate-stage-header">
@@ -232,7 +236,7 @@
           <div class="stage-figure-frame" id="stage-figure-frame">
             <div class="stage-visual-toolbar">
               <div class="toolbar-left">
-                <span class="pane-tag">3D ISOMETRIC MODEL</span>
+                <span class="pane-tag">3D CUTAWAY MODEL</span>
                 <span class="toolbar-acronym" id="stage-acronym-tag" hidden></span>
               </div>
 
@@ -255,7 +259,7 @@
               </div>
             </div>
 
-            <!-- 16:9 High-Resolution 3D Isometric Cutaway Container -->
+            <!-- 16:9 High-Resolution 3D Cutaway Container -->
             <div class="stage-visual-body">
               <div class="stage-art-host" id="stage-art-host">
                 <img id="stage-art-img" src="" alt="" decoding="async">
@@ -264,7 +268,7 @@
                   <div class="placeholder-card">
                     <span class="placeholder-code" id="placeholder-code">3D CUTAWAY PLATE</span>
                     <strong class="placeholder-title" id="placeholder-title">Illustration Pending</strong>
-                    <p class="placeholder-desc" id="placeholder-desc">The 16:9 isometric 3D specification cutaway asset will display here once generated. All technical specifications, bit layouts, and traces remain available below.</p>
+                    <p class="placeholder-desc" id="placeholder-desc">The 16:9 3D specification cutaway asset will display here once generated. All technical specifications, bit layouts, and traces remain available below.</p>
                   </div>
                 </div>
               </div>
@@ -347,7 +351,7 @@
         <div class="modal-figure-shell">
           <div class="stage-visual-toolbar">
             <div class="toolbar-left">
-              <span class="pane-tag">3D ISOMETRIC MODEL</span>
+              <span class="pane-tag">3D CUTAWAY MODEL</span>
               <span class="toolbar-acronym" id="lightbox-acronym-tag" hidden></span>
             </div>
 
@@ -420,7 +424,7 @@
   <footer class="site-footer" id="site-footer">
     <div class="container footer-inner">
       <div class="footer-left">
-        <span class="footer-brand">SiliconSpec</span>
+        <span class="footer-brand">SpecLab</span>
         <span class="footer-sep" aria-hidden="true">&middot;</span>
         <span class="footer-edition" id="footer-edition">Industry Specification 3D Explorer</span>
       </div>
@@ -437,9 +441,11 @@
       <div class="footer-right">
         <a href="https://guymdls.github.io/" class="footer-link">Guy Medalsi</a>
         <span class="footer-sep" aria-hidden="true">&middot;</span>
-        <a href="https://guymdls.github.io/siliconstack/" class="footer-link">SiliconStack</a>
+        <a href="https://guymdls.github.io/archstack/" class="footer-link">ArchStack</a>
         <span class="footer-sep" aria-hidden="true">&middot;</span>
-        <a href="https://guymdls.github.io/ssd-3d/" target="_blank" rel="noopener noreferrer" class="footer-link">3D NVMe eSSD &#8599;</a>
+        <a href="https://guymdls.github.io/aistack/" class="footer-link">AIStack</a>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://guymdls.github.io/ssd-3d/" target="_blank" rel="noopener noreferrer" class="footer-link">3D NVMe Lab &#8599;</a>
       </div>
     </div>
   </footer>

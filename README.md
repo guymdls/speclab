@@ -1,9 +1,9 @@
-# SiliconSpec — Industry Hardware Specifications in 3D Isometric Cutaways
+# SpecLab — Industry Hardware Specifications in 3D Cutaways
 
-Interactive, zero-build engineering reference visualizing modern storage and memory industry specifications through **16 labeled 3D isometric cutaway models**, interactive component callouts, and spec-exact binary/MMIO/register layout tables.
+Interactive, zero-build engineering reference visualizing modern storage and memory industry specifications through **16 labeled 3D cutaway models**, interactive component callouts, and spec-exact binary/MMIO/register layout tables.
 
-**Live Explorer:** https://guymdls.github.io/siliconspec/  
-**Companion Platform:** https://guymdls.github.io/ (Guy Medalsi · `@guymdls`)
+**Live Explorer:** https://guymdls.github.io/speclab/  
+**Companion Suite:** [Guy Medalsi](https://guymdls.github.io/) · [ArchStack](https://guymdls.github.io/archstack/) · [AIStack](https://guymdls.github.io/aistack/) · [3D NVMe Lab](https://guymdls.github.io/ssd-3d/)
 
 ---
 

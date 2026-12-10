@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SILICONSPEC — Industry Specification 3D Explorer Application Controller
+   SPECLAB — Industry Specification 3D Explorer Application Controller
    Classic script, zero build step, works identically on file:// and HTTPS.
    Integrates window.SPEC_DATA, window.ATLAS_LABELS, and window.ATLAS_ANNOTATE.
    ========================================================================== */
@@ -608,7 +608,7 @@
         dom.placeholderTitle.textContent = plate.title || 'Illustration Pending';
         dom.placeholderDesc.textContent = plate.specSection
           ? 'Specification plate for ' + plate.specSection + '. All engineering details, layouts, and traces remain available below.'
-          : 'The 16:9 isometric 3D specification cutaway asset will appear here once loaded.';
+          : 'The 16:9 3D specification cutaway asset will appear here once loaded.';
       } else {
         dom.lightboxFallbackTitle.textContent = plate.title || 'Illustration Pending';
       }

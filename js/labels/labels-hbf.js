@@ -1,6 +1,6 @@
 /* =====================================================================
-   SiliconSpec — OCP HBF Architecture Specification v0.7.0 3D Callouts
-   8 isometric cutaway plates (hbf-01 .. hbf-08), 1344x756 (16:9).
+   SpecLab — OCP HBF Architecture Specification v0.7.0 3D Callouts
+   8 3D cutaway plates (hbf-01 .. hbf-08), 1344x756 (16:9).
    Classic script (no ES modules), works on file:// and HTTPS.
    ===================================================================== */
 (function () {
